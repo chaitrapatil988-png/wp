@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Page Not Found - Social Welfare Foundation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400&family=Inter:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css?v=1781783157" />
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      
+    }
+    
+    .error-section {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 5%;
+      background: var(--ivory);
+      text-align: center;
+    }
+    
+    .error-card {
+      background: var(--white);
+      border: 1px solid rgba(74,21,37,0.1);
+      border-radius: 4px;
+      padding: 4rem 3rem;
+      width: 100%;
+      max-width: 550px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+      animation: slideUpFade 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      opacity: 0;
+      transform: translateY(40px);
+    }
+    
+    @keyframes slideUpFade {
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    
+    .error-code {
+      font-family: var(--font-display);
+      font-size: 6rem;
+      font-weight: 900;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+    
+    .error-title {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      color: var(--soil);
+      margin-bottom: 1rem;
+    }
+    
+    .error-text {
+      color: var(--subtext);
+      font-size: 1.1rem;
+      margin-bottom: 2.5rem;
+      line-height: 1.6;
+    }
+    
+    .error-buttons {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+    }
+    
+    .btn-primary {
+      background: var(--soil);
+      color: var(--white);
+      padding: 1rem 2rem;
+      border-radius: 4px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn-primary:hover { background: var(--leaf); transform: translateY(-2px); }
+    
+    .btn-secondary {
+      background: var(--mist);
+      color: var(--soil);
+      padding: 1rem 2rem;
+      border-radius: 4px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn-secondary:hover { background: #e8dede; transform: translateY(-2px); }
+  </style>
+</head>
+<body>
+
+<!-- Global Loader -->
+<div id="global-loader">
+  <div class="loader-circle"></div>
+  <div class="loader-text">Stackly</div>
+</div>
+<script>
+  if (sessionStorage.getItem('stackly_loaded')) {
+    document.getElementById('global-loader').style.display = 'none';
+  } else {
+    sessionStorage.setItem('stackly_loaded', 'true');
+  }
+</script>
+
+
+  
+
+  <section class="error-section">
+    <div class="error-card">
+      <div class="error-code">404</div>
+      <h1 class="error-title">Page Not Found</h1>
+      <p class="error-text">The page you are looking for might have been removed, had its name changed, or is temporarily unavailable.</p>
+      <div class="error-buttons">
+        <button onclick="window.history.back()" class="btn-secondary" style="border:none; cursor:pointer;">← Go Back</button>
+        <a href="index.html" class="btn-primary">Return Home 🏠</a>
+      </div>
+    </div>
+  </section>
+
+  <script src="script.js?v=2"></script>
+
+
+<script>
+/* ── INTERSECTION OBSERVER: triggers .in-view on scroll ── */
+(function() {
+  const targets = document.querySelectorAll(
+    '.anim-fade-up, .anim-fade-down, .anim-fade-left, .anim-fade-right, .anim-scale, .anim-rotate, .section-title'
+  );
+  if (!targets.length) return;
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in-view');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  targets.forEach(t => observer.observe(t));
+
+  /* ── RIPPLE EFFECT ── */
+  document.querySelectorAll('.ripple-btn').forEach(btn => {
+    btn.addEventListener('click', function(e) {
+      const rect = this.getBoundingClientRect();
+      const r = document.createElement('span');
+      const size = Math.max(rect.width, rect.height);
+      r.className = 'ripple-circle';
+      r.style.cssText = 'width:'+size+'px;height:'+size+'px;left:'+(e.clientX-rect.left-size/2)+'px;top:'+(e.clientY-rect.top-size/2)+'px;';
+      this.appendChild(r);
+      setTimeout(() => r.remove(), 650);
+    });
+  });
+
+  /* ── COUNTER ANIMATION ── */
+  document.querySelectorAll('[data-count]').forEach(el => {
+    const io = new IntersectionObserver(entries => {
+      if (entries[0].isIntersecting) {
+        const target = +el.getAttribute('data-count');
+        const suffix = el.getAttribute('data-suffix') || '';
+        let start = 0;
+        const step = target / 60;
+        const timer = setInterval(() => {
+          start = Math.min(start + step, target);
+          el.textContent = Math.floor(start).toLocaleString('en-IN') + suffix;
+          if (start >= target) clearInterval(timer);
+        }, 18);
+        io.unobserve(el);
+      }
+    });
+    io.observe(el);
+  });
+
+  /* ── NAVBAR SCROLL EFFECT ── */
+  const nav = document.querySelector('nav');
+  if (nav) {
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 60) {
+        nav.style.backdropFilter = 'blur(18px)';
+        nav.style.boxShadow = '0 4px 30px rgba(0,0,0,0.3)';
+      } else {
+        nav.style.backdropFilter = 'blur(12px)';
+        nav.style.boxShadow = 'none';
+      }
+    }, { passive: true });
+  }
+})();
+</script>
+
+<div class="footer-legal" style="display: flex; justify-content: flex-end; gap: 1rem; font-size: 0.8rem; margin-top: 1rem; padding: 1rem; color: #8A8A8A; width: 100%;">
+        <a href="privacy.html" style="color:inherit; text-decoration:none; opacity:0.8; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.8'">Privacy Policy</a>
+        <a href="terms.html" style="color:inherit; text-decoration:none; opacity:0.8; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.8'">Terms of Service</a>
+      </div>
+</body>
+</html>
+
+
+
+
+
+

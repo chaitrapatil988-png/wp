@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Farmer Program - Social Welfare Foundation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400&family=Inter:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css?v=1781783157" />
+</head>
+<body >
+
+<!-- Global Loader -->
+<div id="global-loader">
+  <div class="loader-circle"></div>
+  <div class="loader-text">Stackly</div>
+</div>
+<script>
+  if (sessionStorage.getItem('stackly_loaded')) {
+    document.getElementById('global-loader').style.display = 'none';
+  } else {
+    sessionStorage.setItem('stackly_loaded', 'true');
+  }
+</script>
+
+
+<nav>
+  <a href="index.html" class="nav-logo" style="display:flex; align-items:center;"><img src="stackly_all_green.webp" alt="Stackly Logo" class="nav-logo-img"></a>
+  <ul class="nav-links">
+    <li><a href="index.html">🏠 Home</a></li>
+    <li><a href="about.html">📖 About Us</a></li>
+    <li><a href="events.html">📅 Events</a></li>
+    <li><a href="farmer.html">🌾 Farmer</a></li>
+    <li><a href="volunteer.html">🤝 Volunteer</a></li>
+    <li><a href="contact.html">📞 Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="login.html" class="nav-login">Log In</a>
+    <a href="donate.html" class="nav-cta">Donate Now</a>
+  </div>
+  <div class="nav-hamburger" onclick="toggleMobileMenu()" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<div class="nav-mobile-menu" id="mobileMenu">
+  <a href="index.html" style="font-weight:600;">🏠 Home</a>
+  <a href="about.html">📖 About Us</a>
+  <a href="events.html">📅 Events</a>
+  <a href="farmer.html">🌾 Farmer</a>
+  <a href="volunteer.html">🤝 Volunteer</a>
+  <a href="contact.html">📞 Contact</a>
+  <div style="margin-top:1.5rem; display:flex; flex-direction:column; gap:0.8rem; border-top:1px solid #2A1C12; padding-top:1rem;">
+    <a href="login.html" style="color:var(--mist); font-weight:600; border:none; padding:0;">🔑 Log In</a>
+    <a href="register.html" style="color:var(--mist); font-weight:600; border:none; padding:0;">📝 Create Account</a>
+    <a href="donate.html" style="color:var(--gold);font-weight:600; border:none; padding:0;">💖 Donate Now →</a>
+  </div>
+</div>
+
+<!-- ─── HERO ─── -->
+<section id="farmer-hero" style="position:relative; height:60vh; min-height:400px; display:flex; align-items:center; justify-content:center; text-align:center; overflow:hidden;">
+  <img src="assets/images/event_farmer.webp" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; filter:brightness(0.5);" alt="Farmer Hero">
+  <div style="position:relative; z-index:1; max-width:800px; padding:0 2rem;">
+    <h1 class="slide-up anim-fade-up" style="font-family:var(--font-display); font-size:3.5rem; font-weight:900; color:var(--white); margin-bottom:1rem; text-shadow:0 4px 20px rgba(0,0,0,0.5);">Cultivating Futures</h1>
+    <p class="fade-in" style="font-size:1.2rem; color:var(--mist); line-height:1.6; text-shadow:0 2px 10px rgba(0,0,0,0.5);">Empowering the hands that feed the nation through sustainable agriculture, direct market access, and vital soil health initiatives.</p>
+  </div>
+</section>
+
+<!-- ─── FARMER ─── -->
+<section id="farmer" style="padding:7rem 8%;background:var(--cream);">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;" class="farmer-layout">
+    <div class="slide-right">
+      <div class="section-label" style="color:var(--leaf);">Bhoomi Program</div>
+      <h2 class="section-title" style="color:var(--soil);">Standing by Karnataka's farmers.</h2>
+      <p style="color:var(--subtext);font-size:1rem;line-height:1.85;margin-top:1rem;">India's smallholder farmers — those tilling under 2 acres — feed millions but often go to bed hungry themselves. Bhoomi is our answer: an integrated support program that combines science, training, and market access.</p>
+      <p style="color:var(--subtext);font-size:0.9rem;line-height:1.85;margin-top:1rem;">We've worked with 8,400 farmers across 34 districts since 2012, and our data shows a consistent 35–45% increase in household income within two crop cycles.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2.5rem;">
+        <div class="zoom-in" style="background:var(--white);border:1px solid rgba(0,0,0,0.08);box-shadow:0 4px 15px rgba(0,0,0,0.02);padding:1.25rem;border-top:3px solid var(--gold);">
+          <div style="font-family:var(--font-display);font-size:1.8rem;font-weight:900;color:var(--gold);">8,400+</div>
+          <div style="font-size:0.75rem;color:var(--subtext);text-transform:uppercase;letter-spacing:0.08em;margin-top:0.3rem;">Farmers Supported</div>
+        </div>
+        <div class="zoom-in" style="transition-delay:0.1s; background:var(--white);border:1px solid rgba(0,0,0,0.08);box-shadow:0 4px 15px rgba(0,0,0,0.02);padding:1.25rem;border-top:3px solid var(--saffron);">
+          <div style="font-family:var(--font-display);font-size:1.8rem;font-weight:900;color:var(--saffron);">34</div>
+          <div style="font-size:0.75rem;color:var(--subtext);text-transform:uppercase;letter-spacing:0.08em;margin-top:0.3rem;">Districts Covered</div>
+        </div>
+        <div class="zoom-in" style="transition-delay:0.2s; background:var(--white);border:1px solid rgba(0,0,0,0.08);box-shadow:0 4px 15px rgba(0,0,0,0.02);padding:1.25rem;border-top:3px solid var(--leaf);">
+          <div style="font-family:var(--font-display);font-size:1.8rem;font-weight:900;color:var(--leaf);">42%</div>
+          <div style="font-size:0.75rem;color:var(--subtext);text-transform:uppercase;letter-spacing:0.08em;margin-top:0.3rem;">Avg. Income Increase</div>
+        </div>
+        <div class="zoom-in" style="transition-delay:0.3s; background:var(--white);border:1px solid rgba(0,0,0,0.08);box-shadow:0 4px 15px rgba(0,0,0,0.02);padding:1.25rem;border-top:3px solid var(--sky);">
+          <div style="font-family:var(--font-display);font-size:1.8rem;font-weight:900;color:var(--sky);">58</div>
+          <div style="font-size:0.75rem;color:var(--subtext);text-transform:uppercase;letter-spacing:0.08em;margin-top:0.3rem;">Market Linkages</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-left" style="display:flex;flex-direction:column;gap:1rem;">
+      <div style="background:var(--white);border:1px solid rgba(0,0,0,0.08);box-shadow:0 4px 15px rgba(0,0,0,0.02);padding:1.5rem;display:flex;gap:1rem;align-items:flex-start;border-left:3px solid var(--gold);">
+        <span style="font-size:1.8rem;flex-shrink:0;">🧪</span>
+        <div>
+          <h4 style="font-family:var(--font-display);color:var(--soil);font-weight:700;margin-bottom:0.4rem;">Free Soil Testing</h4>
+          <p style="color:var(--subtext);font-size:0.85rem;line-height:1.65;">We test soil for pH, nitrogen, and salinity — and give farmers a simple report with recommended crops and amendments. Free, in their language.</p>
+        </div>
+      </div>
+      <div style="background:var(--white);border:1px solid rgba(0,0,0,0.08);box-shadow:0 4px 15px rgba(0,0,0,0.02);padding:1.5rem;display:flex;gap:1rem;align-items:flex-start;border-left:3px solid var(--saffron);">
+        <span style="font-size:1.8rem;flex-shrink:0;">🌱</span>
+        <div>
+          <h4 style="font-family:var(--font-display);color:var(--soil);font-weight:700;margin-bottom:0.4rem;">Crop Diversification Training</h4>
+          <p style="color:var(--subtext);font-size:0.85rem;line-height:1.65;">Monthly workshops on intercropping, drought-resistant varieties, and water conservation techniques — held in local community halls.</p>
+        </div>
+      </div>
+      <div style="background:var(--white);border:1px solid rgba(0,0,0,0.08);box-shadow:0 4px 15px rgba(0,0,0,0.02);padding:1.5rem;display:flex;gap:1rem;align-items:flex-start;border-left:3px solid var(--leaf);">
+        <span style="font-size:1.8rem;flex-shrink:0;">📦</span>
+        <div>
+          <h4 style="font-family:var(--font-display);color:var(--soil);font-weight:700;margin-bottom:0.4rem;">Direct Market Linkage</h4>
+          <p style="color:var(--subtext);font-size:0.85rem;line-height:1.65;">We connect farmers directly to APMCs, supermarket chains, and FPOs — cutting out middlemen and ensuring fair prices.</p>
+        </div>
+      </div>
+      <div style="background:var(--white);border:1px solid rgba(0,0,0,0.08);box-shadow:0 4px 15px rgba(0,0,0,0.02);padding:1.5rem;display:flex;gap:1rem;align-items:flex-start;border-left:3px solid var(--sky);">
+        <span style="font-size:1.8rem;flex-shrink:0;">💰</span>
+        <div>
+          <h4 style="font-family:var(--font-display);color:var(--soil);font-weight:700;margin-bottom:0.4rem;">Micro-Finance Assistance</h4>
+          <p style="color:var(--subtext);font-size:0.85rem;line-height:1.65;">Helping farmers access Kisan Credit Cards, PM-KISAN benefits, and SHG-linked credit without paperwork confusion.</p>
+        </div>
+      </div>
+      <a href="donate.html" class="btn-primary" style="align-self:flex-start;margin-top:0.5rem;">Support a Farmer →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CURRICULUM ─── -->
+<section style="padding:7rem 8%; background:var(--white);">
+  <div style="text-align:center; max-width:800px; margin:0 auto 4rem auto;">
+    <div class="section-label slide-up" style="margin-bottom:1rem; color:var(--leaf);">The Curriculum</div>
+    <h2 class="section-title fade-in" style="color:var(--soil); margin-bottom:1rem;">Our 4-Step Training Module</h2>
+    <p class="fade-in" style="color:var(--subtext); line-height:1.8;">Farmers enrolled in the Bhoomi program undergo an intensive 6-month hands-on training cycle spanning four critical pillars of modern sustainable agriculture.</p>
+  </div>
+  
+  <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:2rem;">
+    <div class="slide-up anim-fade-up" style="padding:2.5rem 2rem; background:var(--mist); border-radius:8px; border-top:4px solid var(--saffron); box-shadow:0 5px 15px rgba(0,0,0,0.05);">
+      <div style="font-size:2.5rem; margin-bottom:1rem;">🌱</div>
+      <h3 style="font-family:var(--font-display); font-size:1.4rem; color:var(--soil); margin-bottom:1rem; font-weight:700;">1. Soil Revitalization</h3>
+      <p style="font-size:0.95rem; color:var(--subtext); line-height:1.7;">Teaching natural composting (Jivamrutha), green manuring, and pH balancing to rapidly restore dead topsoil.</p>
+    </div>
+    <div class="slide-up anim-fade-up" style="padding:2.5rem 2rem; background:var(--mist); border-radius:8px; border-top:4px solid var(--leaf); transition-delay:0.1s; box-shadow:0 5px 15px rgba(0,0,0,0.05);">
+      <div style="font-size:2.5rem; margin-bottom:1rem;">💧</div>
+      <h3 style="font-family:var(--font-display); font-size:1.4rem; color:var(--soil); margin-bottom:1rem; font-weight:700;">2. Water Management</h3>
+      <p style="font-size:0.95rem; color:var(--subtext); line-height:1.7;">Drip irrigation techniques, rainwater harvesting trenches, and drought-resistant seed selection.</p>
+    </div>
+    <div class="slide-up anim-fade-up" style="padding:2.5rem 2rem; background:var(--mist); border-radius:8px; border-top:4px solid var(--sky); transition-delay:0.2s; box-shadow:0 5px 15px rgba(0,0,0,0.05);">
+      <div style="font-size:2.5rem; margin-bottom:1rem;">🛡️</div>
+      <h3 style="font-family:var(--font-display); font-size:1.4rem; color:var(--soil); margin-bottom:1rem; font-weight:700;">3. Bio-Pest Control</h3>
+      <p style="font-size:0.95rem; color:var(--subtext); line-height:1.7;">Creating highly effective bio-pesticides (Neemastra) from local materials to replace expensive chemical sprays.</p>
+    </div>
+    <div class="slide-up anim-fade-up" style="padding:2.5rem 2rem; background:var(--mist); border-radius:8px; border-top:4px solid var(--gold); transition-delay:0.3s; box-shadow:0 5px 15px rgba(0,0,0,0.05);">
+      <div style="font-size:2.5rem; margin-bottom:1rem;">📈</div>
+      <h3 style="font-family:var(--font-display); font-size:1.4rem; color:var(--soil); margin-bottom:1rem; font-weight:700;">4. Market Economics</h3>
+      <p style="font-size:0.95rem; color:var(--subtext); line-height:1.7;">Financial literacy, organic packaging strategies, and navigating direct APMC linkages to maximize profits.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── STORIES ─── -->
+<section id="farmer-stories" style="padding:7rem 8%; background:var(--cream);">
+  <div class="section-label slide-right">Voices of the Field</div>
+  <h2 class="section-title fade-in">Success stories from Bhoomi.</h2>
+  <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap:2rem; margin-top:3rem;">
+    
+    <div class="story-card zoom-in" style="background:var(--white);">
+      <div class="story-avatar" style="overflow:hidden; width:80px; height:80px; border-radius:50%; margin-bottom:1.5rem;"><img src="assets/images/approach_farming.webp" style="width:100%;height:100%;object-fit:cover;" alt="Farmer"></div>
+      <p class="story-quote" style="color:var(--soil);">"Before Social Welfare Foundation's training, I was using expensive chemical fertilizers that ruined my topsoil. Now, with natural farming methods, my costs are down 60% and my yield is healthier."</p>
+      <div class="story-name">Ramesh Gowda, 52</div>
+      <div class="story-detail">Organic Farmer, Mandya</div>
+    </div>
+    
+    <div class="story-card zoom-in" style="background:var(--white); transition-delay:0.1s">
+      <div class="story-avatar" style="overflow:hidden; width:80px; height:80px; border-radius:50%; margin-bottom:1.5rem;"><img src="assets/images/indian_farmers_1781667766294.webp" style="width:100%;height:100%;object-fit:cover;" alt="Farmer"></div>
+      <p class="story-quote" style="color:var(--soil);">"The market linkage program changed everything. I no longer sell to the middleman at a loss. I sell directly to the regional APMC and make enough to send both my daughters to college."</p>
+      <div class="story-name">Lakshmi N., 41</div>
+      <div class="story-detail">Vegetable Cultivator, Hassan</div>
+    </div>
+    
+  </div>
+</section>
+
+<!-- ─── GALLERY ─── -->
+<section id="farmer-gallery" style="padding:7rem 8%; background:var(--mist); overflow:hidden;">
+  <div class="section-label slide-left" style="color:var(--leaf);">In the Fields</div>
+  <h2 class="section-title fade-in" style="color:var(--soil); margin-bottom:3rem;">Harvesting Hope</h2>
+  <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:1.5rem;">
+    <div class="zoom-in" style="border-radius:4px; overflow:hidden; position:relative; aspect-ratio:4/3; box-shadow:0 10px 30px rgba(0,0,0,0.1); cursor:pointer;">
+      <img src="assets/images/indian_farmers_1781667766294.webp" alt="Indian Farmers" class="img-parallax" data-speed="0.1" style="width:100%; height:120%; object-fit:cover; margin-top:-10%;" />
+    </div>
+    <div class="zoom-in" style="border-radius:4px; overflow:hidden; position:relative; aspect-ratio:4/3; box-shadow:0 10px 30px rgba(0,0,0,0.1); cursor:pointer; transition-delay:0.1s">
+      <img src="assets/images/approach_farming.webp" alt="Approach Farming" class="img-parallax" data-speed="0.15" style="width:100%; height:120%; object-fit:cover; margin-top:-10%;" />
+    </div>
+    <div class="zoom-in" style="border-radius:4px; overflow:hidden; position:relative; aspect-ratio:4/3; box-shadow:0 10px 30px rgba(0,0,0,0.1); cursor:pointer; transition-delay:0.2s">
+      <img src="assets/images/event_farmer.webp" alt="Event Farmer" class="img-parallax" data-speed="0.08" style="width:100%; height:120%; object-fit:cover; margin-top:-10%;" />
+    </div>
+  </div>
+</section>
+
+<!-- ─── CTA ─── -->
+<section id="farmer-cta" style="padding:7rem 8%; background:var(--leaf); text-align:center;">
+  <div style="max-width:700px; margin:0 auto;">
+    <h2 class="slide-up anim-fade-up" style="font-family:var(--font-display); font-size:3rem; font-weight:900; color:var(--white); margin-bottom:1.5rem;">Stand with our farmers.</h2>
+    <p class="fade-in" style="color:var(--mist); font-size:1.1rem; line-height:1.6; margin-bottom:2.5rem;">A donation of just ₹2,500 provides a complete soil testing kit and a year of agricultural training for one family.</p>
+    <div class="slide-up anim-fade-up" style="transition-delay:0.1s;">
+      <a href="donate.html" class="btn-primary" style="background:var(--soil); color:var(--white); font-size:1.1rem; padding:1rem 2.5rem; border:none;">Donate to Bhoomi</a>
+    </div>
+  </div>
+</section>
+
+<footer id="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo" style="display:flex; align-items:center;"><img src="stackly_all_green.webp" alt="Stackly Logo" class="nav-logo-img"></a>
+        <p>Working at the intersection of education, health, and livelihoods since 2008. Building futures with communities that history has left behind.</p>
+        <div style="display:flex; gap:1.2rem; margin-top:1.5rem;">
+  <a href="404.html" style="color:var(--mist); opacity:0.8; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.8'" title="Facebook">
+    <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
+  </a>
+  <a href="404.html" style="color:var(--mist); opacity:0.8; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.8'" title="Instagram">
+    <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.4 5.6 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.6 18.4 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25zM12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+  </a>
+  <a href="404.html" style="color:var(--mist); opacity:0.8; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.8'" title="Twitter">
+    <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+  </a>
+  <a href="404.html" style="color:var(--mist); opacity:0.8; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.8'" title="LinkedIn">
+    <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+  </a>
+  <a href="404.html" style="color:var(--mist); opacity:0.8; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.8'" title="YouTube">
+    <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M21.58 7.19c-.23-.86-.91-1.54-1.77-1.77C18.25 5 12 5 12 5s-6.25 0-7.81.42c-.86.23-1.54.91-1.77 1.77C2 8.75 2 12 2 12s0 3.25.42 4.81c.23.86.91 1.54 1.77 1.77C5.75 19 12 19 12 19s6.25 0 7.81-.42c.86-.23 1.54-.91 1.77-1.77C22 15.25 22 12 22 12s0-3.25-.42-4.81zM10 15V9l5.2 3-5.2 3z"/></svg>
+  </a>
+</div>
+      </div>
+      <div class="footer-col">
+        <h5>Quick Links</h5>
+        <ul>
+          <li><a href="about.html">📖 About Us</a></li>
+          <li><a href="events.html">📅 Events & Updates</a></li>
+          <li><a href="contact.html">📞 Contact Us</a></li>
+          <li><a href="volunteer.html">🤝 Volunteer</a></li>
+          <li><a href="donate.html">💖 Donate Now</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Past Events</h5>
+        <ul>
+          <li><a href="events.html#past-events">Rural Education Summit</a></li>
+          <li><a href="events.html#past-events">Women in Tech</a></li>
+          <li><a href="events.html#past-events">Mega Medical Camp</a></li>
+          <li><a href="events.html#past-events">Back-to-School Drive</a></li>
+          <li><a href="events.html#past-events">Clean Water Project</a></li>
+          <li><a href="events.html#past-events">Seed Distribution</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contact Info</h5>
+        <ul style="list-style:none; padding:0; display:flex; flex-direction:column; gap:0.8rem; font-size:0.9rem; color:var(--mist); line-height:1.5;">
+          <li style="display:flex; gap:0.5rem; align-items:flex-start;"><span style="color:var(--gold);">📍</span> <a href="https://maps.google.com/?q=MMR+Complex,+Chinna+Thirupathi,+Salem,+Tamil+Nadu+636008" target="_blank" style="color:var(--mist); text-decoration:none; opacity:0.8; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.8'">MMR Complex, Chinna Thirupathi,<br>near Chinna Muniyappan Kovil,<br>Salem, Tamil Nadu 636008</a></li>
+          <li style="display:flex; gap:0.5rem; align-items:center;"><span style="color:var(--gold);">📞</span> <a href="tel:+919876543210" style="color:var(--mist); text-decoration:none; opacity:0.8; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.8'">+91 98765 43210</a></li>
+          <li style="display:flex; gap:0.5rem; align-items:center;"><span style="color:var(--gold);">✉️</span> <a href="mailto:hello@stackly.com" style="color:var(--mist); text-decoration:none; opacity:0.8; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.8'">hello@stackly.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 Stackly. All rights reserved.</div>
+      <div class="footer-legal" style="display: flex; gap: 1rem; font-size: 0.8rem; justify-content: flex-end;">
+        <a href="privacy.html" style="color:var(--mist, #F5EBEB); text-decoration:none; opacity:0.8; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.8'">Privacy Policy</a>
+        <a href="terms.html" style="color:var(--mist, #F5EBEB); text-decoration:none; opacity:0.8; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.8'">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+<script src="script.js?v=2"></script>
+
+<script>
+/* ── INTERSECTION OBSERVER: triggers .in-view on scroll ── */
+(function() {
+  const targets = document.querySelectorAll(
+    '.anim-fade-up, .anim-fade-down, .anim-fade-left, .anim-fade-right, .anim-scale, .anim-rotate, .section-title'
+  );
+  if (!targets.length) return;
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in-view');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  targets.forEach(t => observer.observe(t));
+
+  /* ── RIPPLE EFFECT ── */
+  document.querySelectorAll('.ripple-btn').forEach(btn => {
+    btn.addEventListener('click', function(e) {
+      const rect = this.getBoundingClientRect();
+      const r = document.createElement('span');
+      const size = Math.max(rect.width, rect.height);
+      r.className = 'ripple-circle';
+      r.style.cssText = 'width:'+size+'px;height:'+size+'px;left:'+(e.clientX-rect.left-size/2)+'px;top:'+(e.clientY-rect.top-size/2)+'px;';
+      this.appendChild(r);
+      setTimeout(() => r.remove(), 650);
+    });
+  });
+
+  /* ── COUNTER ANIMATION ── */
+  document.querySelectorAll('[data-count]').forEach(el => {
+    const io = new IntersectionObserver(entries => {
+      if (entries[0].isIntersecting) {
+        const target = +el.getAttribute('data-count');
+        const suffix = el.getAttribute('data-suffix') || '';
+        let start = 0;
+        const step = target / 60;
+        const timer = setInterval(() => {
+          start = Math.min(start + step, target);
+          el.textContent = Math.floor(start).toLocaleString('en-IN') + suffix;
+          if (start >= target) clearInterval(timer);
+        }, 18);
+        io.unobserve(el);
+      }
+    });
+    io.observe(el);
+  });
+
+  /* ── NAVBAR SCROLL EFFECT ── */
+  const nav = document.querySelector('nav');
+  if (nav) {
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 60) {
+        nav.style.backdropFilter = 'blur(18px)';
+        nav.style.boxShadow = '0 4px 30px rgba(0,0,0,0.3)';
+      } else {
+        nav.style.backdropFilter = 'blur(12px)';
+        nav.style.boxShadow = 'none';
+      }
+    }, { passive: true });
+  }
+})();
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Donate - Social Welfare Foundation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400&family=Inter:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css?v=1781783157" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <style>
+    :root {
+      --primary: var(--saffron);
+      --border: rgba(255,255,255,0.15);
+      --text-sec: rgba(255,255,255,0.7);
+      --shadow-blue: 0 4px 15px rgba(226,114,66,0.3);
+      --radius-sm: 4px;
+      --radius: 8px;
+      --transition-fast: 0.2s;
+      --bg: var(--soil);
+      --primary-light: rgba(226,114,66,0.1);
+      --secondary: var(--mist);
+      --accent: var(--gold);
+    }
+    
+    /* ─── DONATION SPECIFIC STYLES ─── */
+    .donate-layout { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: start; }
+    .donate-form-card { padding: 40px; min-height: 650px; background: rgba(255,255,255,0.02); border: 1px solid var(--border); border-radius: var(--radius); }
+    .summary-card { padding: 36px 28px; background: rgba(255,255,255,0.02); border: 1px solid rgba(226,114,66,0.25); border-radius: var(--radius); }
+    
+    /* Step indicators */
+    .step-indicator { display: flex; align-items: center; justify-content: space-between; margin-bottom: 40px; position: relative; }
+    .step-dot {
+      width: 38px; height: 38px; border-radius: 50%; background: rgba(255, 255, 255, 0.03);
+      border: 1.5px solid var(--border); display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display); font-size: 0.9rem; font-weight: 700; color: var(--text-sec);
+      position: relative; z-index: 5; transition: all 0.3s;
+    }
+    .step-dot.active { background: var(--primary); border-color: var(--primary); color: #090D16; box-shadow: var(--shadow-blue); }
+    .step-line { flex: 1; height: 2px; background: var(--border); position: relative; z-index: 1; margin: 0 -2px; transition: all 0.3s; }
+    .step-line.active { background: var(--primary); }
+
+    /* Step content visibility */
+    .donate-step { display: none; }
+    .donate-step.active { display: flex; flex-direction: column; }
+
+    /* Frequency & Amount Selectors */
+    .btn { padding: 12px 24px; border-radius: var(--radius-sm); font-weight: 600; cursor: pointer; transition: all 0.2s; border: none; display: inline-flex; align-items: center; gap: 8px; }
+    .btn-sm { padding: 8px 16px; font-size: 0.9rem; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: var(--shadow-blue); }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: #fff; }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-ghost { background: transparent; color: var(--text-sec); }
+    .btn-ghost:hover { color: #fff; }
+    
+    .freq-btn { flex: 1; justify-content: center; }
+    .freq-btn.active { background: var(--primary) !important; color: #fff !important; border-color: var(--primary) !important; box-shadow: var(--shadow-blue); }
+    
+    .amount-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+    .amount-btn {
+      padding: 16px; border-radius: var(--radius-sm); border: 1.5px solid var(--border);
+      background: rgba(255, 255, 255, 0.02); color: #fff; font-family: var(--font-display);
+      font-weight: 700; font-size: 0.98rem; text-align: center; cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+    .amount-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .amount-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); box-shadow: var(--shadow-blue); }
+
+    .form-group { margin-bottom: 1rem; }
+    .form-label { display: block; font-size: 0.8rem; color: var(--text-sec); margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; }
+    .form-input { width: 100%; padding: 1rem; background: rgba(255,255,255,0.05); border: 1px solid var(--border); color: #fff; font-size: 0.95rem; border-radius: 4px; outline: none; font-family: var(--font-body); transition: all 0.3s; }
+    .form-input:focus { border-color: var(--primary); background: rgba(255,255,255,0.1); }
+    .form-input-group { position: relative; display: flex; align-items: center; }
+    .form-input-group i { position: absolute; left: 1rem; color: var(--text-sec); }
+    .form-input-group .form-input { padding-left: 2.5rem; }
+
+    /* Allocation Radios */
+    .alloc-card {
+      display: flex; align-items: center; gap: 16px; padding: 18px 24px;
+      border: 1px solid var(--border); border-radius: var(--radius);
+      background: rgba(255,255,255,0.01); margin-bottom: 12px; cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+    .alloc-card:hover { border-color: rgba(226,114,66,0.5); background: rgba(255, 255, 255, 0.03); }
+    .alloc-card input[type="radio"] { accent-color: var(--primary); width: 18px; height: 18px; cursor: pointer; }
+    .alloc-icon { font-size: 1.3rem; color: var(--primary); width: 28px; }
+    .alloc-body { flex: 1; }
+    .alloc-title { font-family: var(--font-body); font-size: 0.92rem; font-weight: 700; color: #fff; margin-bottom: 2px; }
+    .alloc-desc { font-size: 0.78rem; color: var(--text-sec); line-height: 1.4; }
+
+    /* Summary Sidebar */
+    .summary-title { font-family: var(--font-display); font-size: 1.05rem; font-weight: 800; border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 20px; text-transform: uppercase; color: #fff; }
+    .summary-row { display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 16px; }
+    .summary-label { color: var(--text-sec); }
+    .summary-val { font-weight: 600; color: #fff; }
+    
+    .wizard-btns { display: flex; gap: 14px; margin-top: 30px; border-top: 1px solid var(--border); padding-top: 24px; }
+    .wizard-btns .btn { flex: 1; justify-content: center; }
+
+    .page-header { position: relative; padding: 80px 5%; text-align: center; color: #fff; margin-bottom: 3rem; }
+    .page-header-bg { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0.3; }
+    .page-header-overlay { position: absolute; inset: 0; }
+    .page-header-content { position: relative; z-index: 2; }
+    .page-header h1 { font-family: var(--font-display); font-size: 3rem; margin-bottom: 1rem; }
+    .page-header p { color: var(--text-sec); font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
+    .breadcrumb { margin-bottom: 1rem; font-size: 0.85rem; color: var(--text-sec); }
+    .breadcrumb a { color: var(--primary); text-decoration: none; }
+    .breadcrumb i { margin: 0 8px; font-size: 0.7rem; }
+
+    @media(max-width: 900px) {
+      .donate-layout { grid-template-columns: 1fr; }
+      .amount-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media(max-width: 600px) {
+      .donate-form-card { padding: 24px; min-height: 480px; }
+      .summary-card { padding: 24px 20px; }
+    }
+    @media(max-width: 500px) {
+      .amount-grid { grid-template-columns: 1fr; }
+      .wizard-btns { flex-direction: column; }
+    }
+  </style>
+</head>
+
+<body style="background:var(--soil)">
+
+<!-- Global Loader -->
+<div id="global-loader">
+  <div class="loader-circle"></div>
+  <div class="loader-text">Stackly</div>
+</div>
+<script>
+  if (sessionStorage.getItem('stackly_loaded')) {
+    document.getElementById('global-loader').style.display = 'none';
+  } else {
+    sessionStorage.setItem('stackly_loaded', 'true');
+  }
+</script>
+
+
+<nav>
+  <a href="index.html" class="nav-logo" style="display:flex; align-items:center;"><img src="stackly_all_green.webp" alt="Social Welfare Foundation Logo" class="nav-logo-img"></a>
+  <ul class="nav-links">
+    <li><a href="index.html">🏠 Home</a></li>
+    <li><a href="about.html">📖 About Us</a></li>
+    <li><a href="events.html">📅 Events</a></li>
+    <li><a href="farmer.html">🌾 Farmer</a></li>
+    <li><a href="volunteer.html">🤝 Volunteer</a></li>
+    <li><a href="contact.html">📞 Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="login.html" class="nav-login">Log In</a>
+    <a href="donate.html" class="nav-cta">Donate Now</a>
+  </div>
+  <div class="nav-hamburger" onclick="toggleMobileMenu()" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<div class="nav-mobile-menu" id="mobileMenu">
+  <a href="index.html" style="font-weight:600;">🏠 Home</a>
+  <a href="about.html">📖 About Us</a>
+  <a href="events.html">📅 Events</a>
+  <a href="farmer.html">🌾 Farmer</a>
+  <a href="volunteer.html">🤝 Volunteer</a>
+  <a href="contact.html">📞 Contact</a>
+  <div style="margin-top:1.5rem; display:flex; flex-direction:column; gap:0.8rem; border-top:1px solid #2A1C12; padding-top:1rem;">
+    <a href="login.html" style="color:var(--mist); font-weight:600; border:none; padding:0;">🔑 Log In</a>
+    <a href="register.html" style="color:var(--mist); font-weight:600; border:none; padding:0;">📝 Create Account</a>
+    <a href="donate.html" style="color:var(--gold);font-weight:600; border:none; padding:0;">💖 Donate Now →</a>
+  </div>
+</div>
+
+<!-- Page Header -->
+  <div class="page-header">
+    <div class="page-header-bg" style="background-image:url('assets/images/medical_camp_1781667794677.webp')"></div>
+    <div class="page-header-overlay" style="background: linear-gradient(180deg, rgba(9, 13, 22, 0.6) 0%, var(--bg) 100%);"></div>
+    <div class="page-header-content" style="max-width:1200px; margin:0 auto;">
+      <div class="breadcrumb"><a href="index.html">Home</a><i class="fas fa-chevron-right"></i><span>Donate</span></div>
+      <h1>Make a Donation</h1>
+      <p>We maintain a 92% program utilisation rate — one of the highest in the sector. ₹500 funds a week of schoolbooks. ₹2,000 covers a farmer's training camp. ₹5,000 sponsors a girl's monthly scholarship.</p>
+    </div>
+  </div>
+
+  <!-- Donation Portal Wizard -->
+  <section class="section" style="padding: 100px 5% 5rem 5%;">
+    <div style="max-width:1200px; margin:0 auto;">
+      <div class="donate-layout">
+
+        <!-- Wizard -->
+        <div class="donate-form-card">
+          <!-- Step Indicator -->
+          <div class="step-indicator">
+            <div class="step-dot active" id="sdot1">1</div>
+            <div class="step-line" id="sline1"></div>
+            <div class="step-dot" id="sdot2">2</div>
+            <div class="step-line" id="sline2"></div>
+            <div class="step-dot" id="sdot3">3</div>
+            <div class="step-line" id="sline3"></div>
+            <div class="step-dot" id="sdot4">4</div>
+          </div>
+
+          <!-- STEP 1: Amount & Frequency -->
+          <div class="donate-step active" id="step1">
+            <h3 style="font-family:var(--font-display); font-size:1.2rem; font-weight:800; margin-bottom:8px; color:#fff;">Choose Donation Amount</h3>
+            <p style="color:var(--text-sec); font-size:0.9rem; margin-bottom:24px;">Fully audited telemetry: see exactly where food and schooling go.</p>
+            
+            <!-- Frequency -->
+            <div class="form-group" style="margin-bottom:24px;">
+              <label class="form-label">Donation Frequency</label>
+              <div style="display:flex; gap:10px;">
+                <button type="button" class="freq-btn active btn btn-primary btn-sm" data-freq="monthly"><i class="fas fa-rotate"></i> Monthly Sponsor</button>
+                <button type="button" class="freq-btn btn btn-outline btn-sm" data-freq="one-time"><i class="fas fa-circle-dot"></i> One-time Fund</button>
+              </div>
+            </div>
+
+            <!-- Predefined Amounts -->
+            <div class="form-group">
+              <label class="form-label">Select Amount</label>
+              <div class="amount-grid">
+                <button type="button" class="amount-btn" data-amount="500">₹500</button>
+                <button type="button" class="amount-btn active" data-amount="1500">₹1,500</button>
+                <button type="button" class="amount-btn" data-amount="3000">₹3,000</button>
+                <button type="button" class="amount-btn" data-amount="6000">₹6,000</button>
+                <button type="button" class="amount-btn" data-amount="12000">₹12,000</button>
+                <button type="button" class="amount-btn" data-amount="custom">Custom</button>
+              </div>
+              <input type="number" id="customAmount" class="form-input" placeholder="Enter custom amount in ₹" style="display:none; margin-top:10px;" min="10"/>
+            </div>
+
+            <div class="wizard-btns">
+              <button type="button" class="btn btn-primary wizard-next" data-next="step2">Next: Choose Program <i class="fas fa-chevron-right"></i></button>
+            </div>
+          </div>
+
+          <!-- STEP 2: Allocation -->
+          <div class="donate-step" id="step2">
+            <h3 style="font-family:var(--font-display); font-size:1.2rem; font-weight:800; margin-bottom:8px; color:#fff;">Select Program Allocation</h3>
+            <p style="color:var(--text-sec); font-size:0.9rem; margin-bottom:24px;">Direct where your contribution will deploy.</p>
+
+            <div class="form-group">
+              <label class="alloc-card">
+                <input type="radio" name="project-select" value="all" checked/>
+                <div class="alloc-icon"><i class="fas fa-circle-nodes"></i></div>
+                <div class="alloc-body">
+                  <div class="alloc-title">Where needed most</div>
+                  <div class="alloc-desc">Distribute across education, clinics, farmer support, and water projects as per priority.</div>
+                </div>
+              </label>
+              <label class="alloc-card">
+                <input type="radio" name="project-select" value="education"/>
+                <div class="alloc-icon"><i class="fas fa-graduation-cap"></i></div>
+                <div class="alloc-body">
+                  <div class="alloc-title">Shikhara – Girls' Education</div>
+                  <div class="alloc-desc">Providing learning materials, schoolbags, and monthly scholarships to young girls.</div>
+                </div>
+              </label>
+              <label class="alloc-card">
+                <input type="radio" name="project-select" value="medical"/>
+                <div class="alloc-icon"><i class="fas fa-stethoscope"></i></div>
+                <div class="alloc-body">
+                  <div class="alloc-title">Aarogya – Mobile Clinics</div>
+                  <div class="alloc-desc">Funding free medical check-ups, maternal screening, and stocking mobile medical camp vans.</div>
+                </div>
+              </label>
+              <label class="alloc-card">
+                <input type="radio" name="project-select" value="water"/>
+                <div class="alloc-icon"><i class="fas fa-seedling"></i></div>
+                <div class="alloc-body">
+                  <div class="alloc-title">Bhoomi – Farmer Support</div>
+                  <div class="alloc-desc">Providing climate-resilient seeds and organic farming training to local farmers.</div>
+                </div>
+              </label>
+            </div>
+
+            <div class="wizard-btns">
+              <button type="button" class="btn btn-ghost wizard-prev" data-prev="step1"><i class="fas fa-chevron-left"></i> Back</button>
+              <button type="button" class="btn btn-primary wizard-next" data-next="step3">Next: Donor Details <i class="fas fa-chevron-right"></i></button>
+            </div>
+          </div>
+
+          <!-- STEP 3: Contact Info -->
+          <div class="donate-step" id="step3">
+            <h3 style="font-family:var(--font-display); font-size:1.2rem; font-weight:800; margin-bottom:8px; color:#fff;">Donor Verification</h3>
+            <p style="color:var(--text-sec); font-size:0.9rem; margin-bottom:24px;">Receipts and audit keys will target this email.</p>
+
+            <div class="form-container">
+              <div class="form-group" style="margin-bottom:16px;">
+                <label class="form-label">Full Name</label>
+                <input type="text" id="donorName" data-val="name" class="form-input" placeholder="e.g. Srikant Roy" required/>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Email Address</label>
+                <input type="text" id="donorEmail" data-val="email" class="form-input" placeholder="e.g. srikant@example.com" required/>
+              </div>
+
+              <div class="wizard-btns">
+                <button type="button" class="btn btn-ghost wizard-prev" data-prev="step2"><i class="fas fa-chevron-left"></i> Back</button>
+                <button type="button" class="btn btn-primary wizard-next" data-next="step4">Next: Payment <i class="fas fa-chevron-right"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 4: Payment Details -->
+          <div class="donate-step" id="step4">
+            <h3 style="font-family:var(--font-display); font-size:1.2rem; font-weight:800; margin-bottom:8px; color:#fff;">Secure Transaction Portal</h3>
+            <p style="color:var(--text-sec); font-size:0.9rem; margin-bottom:24px;">Verified SSL Encryption. Contributed amount: <strong style="color:var(--primary);" id="conf-amt">₹1,500</strong></p>
+
+            <div id="conf-details" style="background:rgba(255, 255, 255, 0.02); border:1px solid var(--border); padding:16px; border-radius:var(--radius); font-size:0.85rem; line-height:1.6; margin-bottom:24px; color:var(--text-sec);">
+              <!-- Filled by JS -->
+            </div>
+
+            <form id="paymentForm" style="display:flex; flex-direction:column; gap:16px;" onsubmit="handleValidatedSubmit(event, '404.html')">
+              <div class="form-group">
+                <label class="form-label">Credit Card Number</label>
+                <div class="form-input-group">
+                  <i class="fas fa-credit-card"></i>
+                  <input type="text" class="form-input" placeholder="4111 2222 3333 4444" required pattern="[0-9\s]{13,19}"/>
+                </div>
+              </div>
+              
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;" class="split-layout">
+                <div class="form-group">
+                  <label class="form-label">Expiry Date</label>
+                  <input type="text" class="form-input" placeholder="MM/YY" required pattern="[0-9]{2}/[0-9]{2}"/>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">CVV / CVN</label>
+                  <input type="password" class="form-input" placeholder="***" required pattern="[0-9]{3}"/>
+                </div>
+              </div>
+
+              <div class="wizard-btns">
+                <button type="button" class="btn btn-ghost wizard-prev" data-prev="step3"><i class="fas fa-chevron-left"></i> Back</button>
+                <button type="submit" class="btn btn-primary"><i class="fas fa-heart"></i> Complete Donation</button>
+              </div>
+            </form>
+          </div>
+
+        </div>
+
+        <!-- Sidebar Summary -->
+        <div class="summary-card">
+          <h4 class="summary-title">Contribution Metrics</h4>
+          
+          <div class="summary-row">
+            <span class="summary-label">Donation Stream:</span>
+            <span class="summary-val" id="sum-value">₹1,500/month</span>
+          </div>
+          
+          <div style="margin-top:20px; border-top:1px dashed var(--border); padding-top:20px;">
+            <h5 style="font-family:var(--font-display); font-size:0.8rem; font-weight:700; text-transform:uppercase; letter-spacing:1px; margin-bottom:12px; color:var(--primary);"><i class="fas fa-satellite"></i> Expected Community Impact</h5>
+            <p id="sum-impact" style="font-size:0.88rem; color:var(--text-sec); line-height:1.7;">
+              Will fund critical village operations across all priority sectors.
+            </p>
+          </div>
+
+          <div style="margin-top:24px; padding:18px; border-radius:var(--radius); background:var(--primary-light); border:1px solid rgba(226,114,66,0.2); font-size:0.82rem; color:var(--primary); line-height:1.6;">
+            <i class="fas fa-circle-check" style="margin-right:6px;"></i> <strong>Section 80G Deductions:</strong> Contributions made to Social Welfare Foundation qualify for tax exemption records under Income Tax audits.
+          </div>
+
+          <div style="margin-top: 24px; display: flex; flex-direction: column; gap: 14px;">
+            <div style="display: flex; gap: 12px; align-items: flex-start;">
+              <div style="color: var(--primary); font-size: 1.1rem; margin-top: 2px;"><i class="fas fa-shield-halved"></i></div>
+              <div>
+                <strong style="color: #fff; font-size: 0.85rem; display: block; margin-bottom: 3px;">Bank-Grade Encryption</strong>
+                <span style="color: var(--text-sec); font-size: 0.8rem; line-height: 1.4; display: block;">All payment pipelines use AES-256 bit encryption and are PCI-DSS compliant.</span>
+              </div>
+            </div>
+            
+            <div style="display: flex; gap: 12px; align-items: flex-start;">
+              <div style="color: var(--secondary); font-size: 1.1rem; margin-top: 2px;"><i class="fas fa-camera-retro"></i></div>
+              <div>
+                <strong style="color: #fff; font-size: 0.85rem; display: block; margin-bottom: 3px;">Live Telemetry Proof</strong>
+                <span style="color: var(--text-sec); font-size: 0.8rem; line-height: 1.4; display: block;">You'll receive photographic receipts from the field within 48 hours of allocation.</span>
+              </div>
+            </div>
+            
+            <div style="display: flex; gap: 12px; align-items: flex-start;">
+              <div style="color: var(--accent); font-size: 1.1rem; margin-top: 2px;"><i class="fas fa-hand-holding-dollar"></i></div>
+              <div>
+                <strong style="color: #fff; font-size: 0.85rem; display: block; margin-bottom: 3px;">Zero Overhead Fees</strong>
+                <span style="color: var(--text-sec); font-size: 0.8rem; line-height: 1.4; display: block;">Platform costs are privately funded. 100% of this amount goes to the actual outposts.</span>
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 12px; align-items: flex-start;">
+              <div style="color: var(--primary); font-size: 1.1rem; margin-top: 2px;"><i class="fas fa-file-signature"></i></div>
+              <div>
+                <strong style="color: #fff; font-size: 0.85rem; display: block; margin-bottom: 3px;">Independent Auditing</strong>
+                <span style="color: var(--text-sec); font-size: 0.8rem; line-height: 1.4; display: block;">Our financials are audited quarterly by certified third-party accounting firms.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Script for Multi-step logic -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      let currentAmount = '1500';
+      let isCustom = false;
+      let currentFreq = 'monthly';
+      let currentAlloc = 'all';
+
+      const updateSummary = () => {
+        let displayAmt = isCustom ? document.getElementById('customAmount').value || '0' : currentAmount;
+        let suffix = currentFreq === 'monthly' ? '/month' : '';
+        document.getElementById('sum-value').textContent = `₹${displayAmt}${suffix}`;
+        document.getElementById('conf-amt').textContent = `₹${displayAmt}${suffix}`;
+
+        let impactMap = {
+          'all': 'Will fund critical village operations across all priority sectors.',
+          'education': 'Will provide learning materials and monthly scholarships to young girls.',
+          'medical': 'Will directly fund free medical check-ups and stock mobile clinical vans.',
+          'water': 'Will provide climate-resilient seeds and organic farming training to local farmers.'
+        };
+        document.getElementById('sum-impact').textContent = impactMap[currentAlloc];
+        
+        let allocNameMap = {
+          'all': 'Where needed most',
+          'education': 'Shikhara – Girls\' Education',
+          'medical': 'Aarogya – Mobile Clinics',
+          'water': 'Bhoomi – Farmer Support'
+        };
+        let freqName = currentFreq === 'monthly' ? 'Monthly Sponsor' : 'One-time Fund';
+        document.getElementById('conf-details').innerHTML = `
+          <strong>Allocation:</strong> ${allocNameMap[currentAlloc]}<br>
+          <strong>Frequency:</strong> ${freqName}<br>
+          <strong>Donor:</strong> ${document.getElementById('donorName').value || 'Pending'} (${document.getElementById('donorEmail').value || 'Pending'})
+        `;
+      };
+
+      // Frequency Buttons
+      document.querySelectorAll('.freq-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          document.querySelectorAll('.freq-btn').forEach(b => {
+            b.classList.remove('active', 'btn-primary');
+            b.classList.add('btn-outline');
+          });
+          e.currentTarget.classList.add('active', 'btn-primary');
+          e.currentTarget.classList.remove('btn-outline');
+          currentFreq = e.currentTarget.getAttribute('data-freq');
+          updateSummary();
+        });
+      });
+
+      // Amount Buttons
+      document.querySelectorAll('.amount-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('active'));
+          e.currentTarget.classList.add('active');
+          let amt = e.currentTarget.getAttribute('data-amount');
+          if(amt === 'custom') {
+            isCustom = true;
+            document.getElementById('customAmount').style.display = 'block';
+          } else {
+            isCustom = false;
+            currentAmount = amt;
+            document.getElementById('customAmount').style.display = 'none';
+          }
+          updateSummary();
+        });
+      });
+
+      document.getElementById('customAmount').addEventListener('input', updateSummary);
+
+      // Allocation Radios
+      document.querySelectorAll('input[name="project-select"]').forEach(radio => {
+        radio.addEventListener('change', (e) => {
+          currentAlloc = e.target.value;
+          updateSummary();
+        });
+      });
+
+      document.getElementById('donorName').addEventListener('input', updateSummary);
+      document.getElementById('donorEmail').addEventListener('input', updateSummary);
+
+      // Wizard Navigation
+      const goToStep = (stepNum) => {
+        document.querySelectorAll('.donate-step').forEach(step => step.classList.remove('active'));
+        document.getElementById(`step${stepNum}`).classList.add('active');
+        
+        // Update dots and lines
+        for(let i=1; i<=4; i++) {
+          let dot = document.getElementById(`sdot${i}`);
+          let line = document.getElementById(`sline${i}`);
+          if(i <= stepNum) {
+            if(dot) dot.classList.add('active');
+            if(line && i < stepNum) line.classList.add('active');
+          } else {
+            if(dot) dot.classList.remove('active');
+            if(line) line.classList.remove('active');
+          }
+        }
+        window.scrollTo({ top: document.querySelector('.donate-form-card').offsetTop - 100, behavior: 'smooth' });
+      };
+
+      document.querySelectorAll('.wizard-next').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          // If going from step 3 to 4, ensure valid name/email
+          let target = e.currentTarget.getAttribute('data-next');
+          if(target === 'step4') {
+            let n = document.getElementById('donorName');
+            let m = document.getElementById('donorEmail');
+            // Trigger validateField from validation.js if available
+            let validName = typeof validateField === 'function' ? validateField(n) : !!n.value;
+            let validEmail = typeof validateField === 'function' ? validateField(m) : !!m.value;
+            if(!validName || !validEmail) return;
+          }
+          let nextNum = parseInt(target.replace('step',''));
+          goToStep(nextNum);
+          updateSummary();
+        });
+      });
+
+      document.querySelectorAll('.wizard-prev').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          let prevNum = parseInt(e.currentTarget.getAttribute('data-prev').replace('step',''));
+          goToStep(prevNum);
+        });
+      });
+    });
+  </script>
+<footer id="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo" style="display:flex; align-items:center;"><img src="stackly_all_green.webp" alt="Stackly Logo" class="nav-logo-img"></a>
+        <p>Working at the intersection of education, health, and livelihoods since 2008. Building futures with communities that history has left behind.</p>
+        <div style="display:flex; gap:1.2rem; margin-top:1.5rem;">
+  <a href="404.html" style="color:var(--mist); opacity:0.8; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.8'" title="Facebook">
+    <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
+  </a>
+  <a href="404.html" style="color:var(--mist); opacity:0.8; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.8'" title="Instagram">
+    <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.4 5.6 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.6 18.4 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25zM12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+  </a>
+  <a href="404.html" style="color:var(--mist); opacity:0.8; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.8'" title="Twitter">
+    <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+  </a>
+  <a href="404.html" style="color:var(--mist); opacity:0.8; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.8'" title="LinkedIn">
+    <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+  </a>
+  <a href="404.html" style="color:var(--mist); opacity:0.8; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.8'" title="YouTube">
+    <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M21.58 7.19c-.23-.86-.91-1.54-1.77-1.77C18.25 5 12 5 12 5s-6.25 0-7.81.42c-.86.23-1.54.91-1.77 1.77C2 8.75 2 12 2 12s0 3.25.42 4.81c.23.86.91 1.54 1.77 1.77C5.75 19 12 19 12 19s6.25 0 7.81-.42c.86-.23 1.54-.91 1.77-1.77C22 15.25 22 12 22 12s0-3.25-.42-4.81zM10 15V9l5.2 3-5.2 3z"/></svg>
+  </a>
+</div>
+      </div>
+      <div class="footer-col">
+        <h5>Quick Links</h5>
+        <ul>
+          <li><a href="about.html">📖 About Us</a></li>
+          <li><a href="events.html">📅 Events & Updates</a></li>
+          <li><a href="contact.html">📞 Contact Us</a></li>
+          <li><a href="volunteer.html">🤝 Volunteer</a></li>
+          <li><a href="donate.html">💖 Donate Now</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Past Events</h5>
+        <ul>
+          <li><a href="events.html#past-events">Rural Education Summit</a></li>
+          <li><a href="events.html#past-events">Women in Tech</a></li>
+          <li><a href="events.html#past-events">Mega Medical Camp</a></li>
+          <li><a href="events.html#past-events">Back-to-School Drive</a></li>
+          <li><a href="events.html#past-events">Clean Water Project</a></li>
+          <li><a href="events.html#past-events">Seed Distribution</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contact Info</h5>
+        <ul style="list-style:none; padding:0; display:flex; flex-direction:column; gap:0.8rem; font-size:0.9rem; color:var(--mist); line-height:1.5;">
+          <li style="display:flex; gap:0.5rem; align-items:flex-start;"><span style="color:var(--gold);">📍</span> <a href="https://maps.google.com/?q=MMR+Complex,+Chinna+Thirupathi,+Salem,+Tamil+Nadu+636008" target="_blank" style="color:var(--mist); text-decoration:none; opacity:0.8; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.8'">MMR Complex, Chinna Thirupathi,<br>near Chinna Muniyappan Kovil,<br>Salem, Tamil Nadu 636008</a></li>
+          <li style="display:flex; gap:0.5rem; align-items:center;"><span style="color:var(--gold);">📞</span> <a href="tel:+919876543210" style="color:var(--mist); text-decoration:none; opacity:0.8; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.8'">+91 98765 43210</a></li>
+          <li style="display:flex; gap:0.5rem; align-items:center;"><span style="color:var(--gold);">✉️</span> <a href="mailto:hello@stackly.com" style="color:var(--mist); text-decoration:none; opacity:0.8; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.8'">hello@stackly.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 Stackly. All rights reserved.</div>
+      <div class="footer-legal" style="display: flex; gap: 1rem; font-size: 0.8rem; justify-content: flex-end;">
+        <a href="privacy.html" style="color:var(--mist, #F5EBEB); text-decoration:none; opacity:0.8; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.8'">Privacy Policy</a>
+        <a href="terms.html" style="color:var(--mist, #F5EBEB); text-decoration:none; opacity:0.8; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.8'">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+<script src="script.js?v=2"></script>
+<script src="validation.js"></script>
+
+<script>
+/* ── INTERSECTION OBSERVER: triggers .in-view on scroll ── */
+(function() {
+  const targets = document.querySelectorAll(
+    '.anim-fade-up, .anim-fade-down, .anim-fade-left, .anim-fade-right, .anim-scale, .anim-rotate, .section-title'
+  );
+  if (!targets.length) return;
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in-view');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  targets.forEach(t => observer.observe(t));
+
+  /* ── RIPPLE EFFECT ── */
+  document.querySelectorAll('.ripple-btn').forEach(btn => {
+    btn.addEventListener('click', function(e) {
+      const rect = this.getBoundingClientRect();
+      const r = document.createElement('span');
+      const size = Math.max(rect.width, rect.height);
+      r.className = 'ripple-circle';
+      r.style.cssText = 'width:'+size+'px;height:'+size+'px;left:'+(e.clientX-rect.left-size/2)+'px;top:'+(e.clientY-rect.top-size/2)+'px;';
+      this.appendChild(r);
+      setTimeout(() => r.remove(), 650);
+    });
+  });
+
+  /* ── COUNTER ANIMATION ── */
+  document.querySelectorAll('[data-count]').forEach(el => {
+    const io = new IntersectionObserver(entries => {
+      if (entries[0].isIntersecting) {
+        const target = +el.getAttribute('data-count');
+        const suffix = el.getAttribute('data-suffix') || '';
+        let start = 0;
+        const step = target / 60;
+        const timer = setInterval(() => {
+          start = Math.min(start + step, target);
+          el.textContent = Math.floor(start).toLocaleString('en-IN') + suffix;
+          if (start >= target) clearInterval(timer);
+        }, 18);
+        io.unobserve(el);
+      }
+    });
+    io.observe(el);
+  });
+
+  /* ── NAVBAR SCROLL EFFECT ── */
+  const nav = document.querySelector('nav');
+  if (nav) {
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 60) {
+        nav.style.backdropFilter = 'blur(18px)';
+        nav.style.boxShadow = '0 4px 30px rgba(0,0,0,0.3)';
+      } else {
+        nav.style.backdropFilter = 'blur(12px)';
+        nav.style.boxShadow = 'none';
+      }
+    }, { passive: true });
+  }
+})();
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

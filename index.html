@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Social Welfare Foundation — Rooted in Community</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400&family=Inter:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css?v=1781783157" />
+  <style>
+    :root {
+      --forest:   #4A1525;
+      --forest2:  #6A2035;
+      --ivory:    #FDF8F5;
+      --gold:     #D4AF37;
+      --gold-lt:  #E8C55A;
+      --terra:    #E26D5C;
+      --sage:     #B56B74;
+      --sage-lt:  #E6C8CB;
+      --ink:      #2E2E2E;
+      --mid:      #5A6A62;
+      --mist:     #F5EBEB;
+      --white:    #FFFFFF;
+      --font-display: 'Cormorant Garant', Georgia, serif;
+      --font-body:    'DM Sans', system-ui, sans-serif;
+      --font-mono:    'DM Mono', monospace;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-body); background: var(--ivory); color: var(--ink); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    /* ── HERO WITH VIDEO ── */
+    #hero {
+      min-height: 100vh;
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 55% 45%;
+      align-items: center;
+      padding: 0 5%;
+      gap: 2rem;
+    }
+    .hero-slideshow {
+      position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; overflow: hidden; background: var(--forest);
+    }
+    .hero-slide {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+      opacity: 0; animation: fadeCycle 16s infinite; pointer-events: none;
+    }
+    .hero-slide:nth-child(1) { animation-delay: 0s; }
+    .hero-slide:nth-child(2) { animation-delay: 4s; }
+    .hero-slide:nth-child(3) { animation-delay: 8s; }
+    .hero-slide:nth-child(4) { animation-delay: 12s; }
+    @keyframes fadeCycle {
+      0% { opacity: 0; transform: scale(1.05); }
+      5% { opacity: 1; }
+      25% { opacity: 1; }
+      30% { opacity: 0; transform: scale(1); }
+      100% { opacity: 0; }
+    }
+    .hero-overlay {
+      position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(105deg, rgba(40,10,18,0.88) 0%, rgba(40,10,18,0.72) 50%, rgba(40,10,18,0.55) 100%);
+    }
+    .hero-left { position: relative; z-index: 3; padding-top: 88px; padding-bottom: 60px; }
+    .hero-eyebrow { font-family: var(--font-mono); font-size: 0.72rem; color: var(--sage-lt); letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 1.8rem; display: flex; align-items: center; gap: 0.8rem; }
+    .hero-eyebrow::before { content: ''; display: inline-block; width: 32px; height: 1px; background: var(--sage); }
+    .hero-headline { font-family: var(--font-display); font-size: clamp(3rem, 5.5vw, 5rem); font-weight: 600; color: var(--white); line-height: 1.07; letter-spacing: -0.02em; margin-bottom: 1.8rem; }
+    .hero-headline em { font-style: italic; color: var(--gold-lt); }
+    .hero-sub { font-size: 1.05rem; line-height: 1.75; color: rgba(255,255,255,0.68); max-width: 500px; margin-bottom: 2.8rem; }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 4rem; }
+    .btn-primary { background: var(--gold); color: var(--forest); font-weight: 600; font-size: 0.85rem; letter-spacing: 0.05em; text-transform: uppercase; padding: 0.9rem 2rem; border-radius: 2px; transition: background 0.2s, transform 0.2s, box-shadow 0.2s; display: inline-block; }
+    .btn-primary:hover { background: var(--gold-lt); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(226,109,92,0.3); }
+    .btn-ghost { border: 1.5px solid rgba(255,255,255,0.35); color: rgba(255,255,255,0.85); font-weight: 500; font-size: 0.85rem; letter-spacing: 0.05em; text-transform: uppercase; padding: 0.9rem 2rem; border-radius: 2px; transition: border-color 0.2s, color 0.2s, background 0.2s; display: inline-block; }
+    .btn-ghost:hover { border-color: rgba(255,255,255,0.75); color: var(--white); background: rgba(255,255,255,0.07); }
+    .hero-stats { display: flex; gap: 2.5rem; border-top: 1px solid rgba(255,255,255,0.12); padding-top: 2rem; flex-wrap: wrap; }
+    .stat-val { font-family: var(--font-display); font-size: 2.4rem; font-weight: 700; color: var(--gold-lt); line-height: 1; margin-bottom: 0.3rem; }
+    .stat-lbl { font-size: 0.73rem; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.1em; }
+
+    /* Hero right — live programme cards */
+    .hero-right { position: relative; z-index: 3; padding-top: 88px; padding-bottom: 60px; display: flex; flex-direction: column; gap: 1rem; }
+    .prog-card-mini {
+      background: rgba(255,255,255,0.07);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 6px;
+      padding: 1.1rem 1.4rem;
+      display: flex; align-items: center; gap: 1rem;
+      transition: background 0.25s, transform 0.25s;
+    }
+    .prog-card-mini:hover { background: rgba(255,255,255,0.12); transform: translateX(4px); }
+    .pcm-icon { font-size: 1.6rem; flex-shrink: 0; }
+    .pcm-info h4 { font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; color: var(--white); margin-bottom: 0.2rem; }
+    .pcm-info p { font-size: 0.8rem; color: rgba(255,255,255,0.55); line-height: 1.4; }
+    .pcm-badge { margin-left: auto; flex-shrink: 0; font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.3rem 0.6rem; border-radius: 20px; background: rgba(181,107,116,0.2); color: var(--sage-lt); white-space: nowrap; }
+    .pcm-badge.orange { background: rgba(226,109,92,0.2); color: #E8C55A; }
+    .pcm-badge.sky { background: rgba(56,120,180,0.2); color: #90C4E8; }
+
+    .hero-arc { position: absolute; bottom: -1px; left: 0; right: 0; z-index: 4; line-height: 0; }
+    @media (max-width: 900px) { #hero { grid-template-columns: 1fr; } .hero-right { display: none; } }
+
+    /* ── TRUSTED ── */
+    #trusted { background: var(--ivory); padding: 2.2rem 5%; border-bottom: 1px solid rgba(74,21,37,0.08); display: flex; align-items: center; gap: 3rem; flex-wrap: wrap; justify-content: center; }
+    .trusted-label { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--mid); white-space: nowrap; }
+    .trusted-names { display: flex; gap: 3rem; flex-wrap: wrap; align-items: center; justify-content: center; }
+    .trusted-names span { font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; color: rgba(74,21,37,0.38); letter-spacing: 0.02em; white-space: nowrap; }
+
+    /* ── SHARED SECTION TOKENS ── */
+    .section-eyebrow { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--terra); margin-bottom: 1rem; }
+    .section-title { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3.1rem); font-weight: 600; line-height: 1.15; color: var(--forest); margin-bottom: 1.2rem; letter-spacing: -0.02em; }
+    .section-body { font-size: 1rem; line-height: 1.75; color: var(--mid); max-width: 560px; }
+
+    /* ── WHO WE ARE ── */
+    #who { padding: 7rem 5%; display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; background: var(--ivory); }
+    .who-img-wrap { position: relative; border-radius: 6px; overflow: hidden; aspect-ratio: 4/3; }
+    .who-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    .who-img-accent { position: absolute; bottom: -1.5rem; right: -1.5rem; width: 130px; height: 130px; background: var(--gold); border-radius: 50%; z-index: -1; opacity: 0.22; }
+    .who-mini-stats { display: flex; gap: 2.5rem; margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid rgba(74,21,37,0.1); flex-wrap: wrap; }
+    .mini-stat-val { font-family: var(--font-display); font-size: 2.4rem; font-weight: 700; color: var(--terra); }
+    .mini-stat-lbl { font-size: 0.73rem; color: var(--mid); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 0.2rem; }
+    @media (max-width: 850px) { #who { grid-template-columns: 1fr; gap: 3rem; } }
+
+    /* ── PROGRAMMES GRID ── */
+    #programs { padding: 7rem 5%; background: var(--forest); }
+    #programs .section-eyebrow { color: var(--sage-lt); }
+    #programs .section-title { color: var(--white); margin-bottom: 0.8rem; }
+    #programs .section-body { color: rgba(255,255,255,0.58); margin-bottom: 3.5rem; }
+    .programs-grid { display: flex; flex-direction: column; gap: 3rem; background: none; border-radius: 0; }
+    .program-card { display: flex; flex-direction: row; align-items: center; background: rgba(255,255,255,0.03); border-radius: 8px; overflow: hidden; transition: background 0.3s; position: relative; }
+    .program-card:nth-child(even) { flex-direction: row-reverse; }
+    .program-card:hover { background: rgba(255,255,255,0.07); }
+    .prog-card-img { width: 50%; aspect-ratio: 16/10; object-fit: cover; opacity: 0.8; transition: opacity 0.4s; display: block; }
+    .program-card:hover .prog-card-img { opacity: 1; }
+    .prog-card-body { width: 50%; padding: 3rem 4rem; }
+    .prog-tag { font-family: var(--font-mono); font-size: 0.65rem; color: var(--sage-lt); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.6rem; opacity: 0.7; }
+    .prog-title { font-family: var(--font-display); font-size: 2rem; font-weight: 600; color: var(--white); margin-bottom: 1.2rem; line-height: 1.25; }
+    .prog-desc { font-size: 1rem; color: rgba(255,255,255,0.7); line-height: 1.7; margin-bottom: 1.8rem; }
+    .prog-link { font-family: var(--font-mono); font-size: 0.75rem; color: var(--gold-lt); letter-spacing: 0.1em; text-transform: uppercase; display: inline-flex; align-items: center; gap: 0.4rem; transition: gap 0.2s; }
+    .prog-link:hover { gap: 0.7rem; }
+    .program-card::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform 0.4s var(--ease); }
+    .program-card:hover::after { transform: scaleX(1); }
+    @media (max-width: 900px) { 
+      .program-card, .program-card:nth-child(even) { flex-direction: column; }
+      .prog-card-img { width: 100%; aspect-ratio: 16/9; }
+      .prog-card-body { width: 100%; padding: 2rem; }
+      .prog-title { font-size: 1.6rem; }
+    }
+
+    /* ── IMPACT NUMBERS ── */
+    #impact { padding: 6rem 5%; background: var(--gold); display: grid; grid-template-columns: repeat(4, 1fr); gap: 3rem; text-align: center; }
+    .impact-val { font-family: var(--font-display); font-size: clamp(2.8rem,5vw,4rem); font-weight: 700; color: var(--forest); line-height: 1; margin-bottom: 0.5rem; }
+    .impact-lbl { font-size: 0.8rem; font-weight: 500; color: rgba(74,21,37,0.65); text-transform: uppercase; letter-spacing: 0.1em; }
+    @media (max-width: 700px) { #impact { grid-template-columns: 1fr 1fr; gap: 2.5rem; } }
+
+    /* ── FEATURED PROJECTS (new expanded section) ── */
+    #featured-projects { padding: 7rem 5%; background: var(--mist); }
+    .fp-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3.5rem; flex-wrap: wrap; gap: 1rem; }
+    .fp-view-all { font-family: var(--font-mono); font-size: 0.72rem; color: var(--terra); letter-spacing: 0.1em; text-transform: uppercase; display: flex; align-items: center; gap: 0.4rem; transition: gap 0.2s; }
+    .fp-view-all:hover { gap: 0.7rem; }
+    .fp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+    .fp-card { background: var(--white); border-radius: 6px; overflow: hidden; box-shadow: 0 4px 20px rgba(74,21,37,0.07); transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease); }
+    .fp-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(74,21,37,0.13); }
+    .fp-img-wrap { position: relative; aspect-ratio: 16/10; overflow: hidden; }
+    .fp-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s var(--ease); }
+    .fp-card:hover .fp-img-wrap img { transform: scale(1.05); }
+    .fp-category { position: absolute; top: 1rem; left: 1rem; background: var(--forest); color: var(--sage-lt); font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.3rem 0.7rem; border-radius: 20px; }
+    .fp-status { position: absolute; top: 1rem; right: 1rem; font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.3rem 0.65rem; border-radius: 20px; }
+    .fp-status.active { background: rgba(181,107,116,0.2); color: #6A2035; border: 1px solid rgba(181,107,116,0.4); }
+    .fp-status.ongoing { background: rgba(226,109,92,0.15); color: var(--terra); border: 1px solid rgba(226,109,92,0.3); }
+    .fp-status.upcoming { background: rgba(56,120,180,0.12); color: #3878B0; border: 1px solid rgba(56,120,180,0.25); }
+    .fp-body { padding: 1.6rem; }
+    .fp-body h3 { font-family: var(--font-display); font-size: 1.3rem; font-weight: 600; color: var(--forest); margin-bottom: 0.6rem; line-height: 1.3; }
+    .fp-body p { font-size: 0.88rem; color: var(--mid); line-height: 1.65; margin-bottom: 1.2rem; }
+    .fp-meta { display: flex; justify-content: space-between; align-items: center; padding-top: 1rem; border-top: 1px solid rgba(74,21,37,0.07); }
+    .fp-district { font-family: var(--font-mono); font-size: 0.65rem; color: var(--mid); letter-spacing: 0.08em; text-transform: uppercase; }
+    .fp-arrow { font-size: 1rem; color: var(--terra); transition: transform 0.2s; }
+    .fp-card:hover .fp-arrow { transform: translateX(4px); }
+    /* Large featured project */
+    .fp-card.large { grid-column: span 2; }
+    .fp-card.large .fp-img-wrap { aspect-ratio: 21/9; }
+    .fp-card.large .fp-body h3 { font-size: 1.6rem; }
+    @media (max-width: 900px) { .fp-grid { grid-template-columns: 1fr 1fr; } .fp-card.large { grid-column: span 2; } }
+    @media (max-width: 600px) { .fp-grid { grid-template-columns: 1fr; } .fp-card.large { grid-column: span 1; } .fp-card.large .fp-img-wrap { aspect-ratio: 16/10; } }
+
+    /* ── LATEST EVENTS ── */
+    #events { padding: 7rem 5%; background: var(--ivory); }
+    .events-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 3rem; }
+    .event-row { display: flex; gap: 1.4rem; align-items: flex-start; padding: 1.5rem; background: var(--white); border-radius: 6px; border-left: 3px solid transparent; box-shadow: 0 2px 12px rgba(74,21,37,0.06); transition: border-color 0.2s, box-shadow 0.2s; }
+    .event-row:hover { border-left-color: var(--gold); box-shadow: 0 6px 24px rgba(74,21,37,0.1); }
+    .event-date { flex-shrink: 0; text-align: center; background: var(--forest); color: var(--white); border-radius: 4px; padding: 0.6rem 0.9rem; min-width: 54px; }
+    .event-day { font-family: var(--font-display); font-size: 1.8rem; font-weight: 700; line-height: 1; }
+    .event-mon { font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--sage-lt); margin-top: 0.2rem; }
+    .event-info h4 { font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; color: var(--forest); margin-bottom: 0.3rem; }
+    .event-info p { font-size: 0.85rem; color: var(--mid); line-height: 1.5; }
+    .event-loc { font-family: var(--font-mono); font-size: 0.65rem; color: var(--terra); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 0.5rem; }
+    @media (max-width: 700px) { .events-grid { grid-template-columns: 1fr; } }
+
+    /* ── FEATURED STORY ── */
+    #story { padding: 7rem 5%; background: var(--ivory); display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+    .story-img { border-radius: 6px; overflow: hidden; aspect-ratio: 3/4; position: relative; }
+    .story-img img { width: 100%; height: 100%; object-fit: cover; }
+    .story-tag { display: inline-block; background: var(--terra); color: var(--white); font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.35rem 0.8rem; border-radius: 2px; margin-bottom: 1.5rem; }
+    .story-quote { font-family: var(--font-display); font-size: clamp(1.5rem,3vw,2.1rem); font-weight: 600; color: var(--forest); line-height: 1.3; margin-bottom: 1.5rem; font-style: italic; }
+    .story-body { font-size: 1rem; line-height: 1.75; color: var(--mid); margin-bottom: 2rem; }
+    .story-attr { display: flex; align-items: center; gap: 1rem; }
+    .story-line { width: 36px; height: 2px; background: var(--terra); }
+    .story-name { font-weight: 600; color: var(--forest); font-size: 0.9rem; }
+    .story-role { font-size: 0.78rem; color: var(--mid); margin-top: 0.1rem; }
+    @media (max-width: 850px) { #story { grid-template-columns: 1fr; gap: 3rem; } .story-img { aspect-ratio: 16/9; } }
+
+    /* ── GALLERY MOSAIC ── */
+    #gallery { background: var(--forest); padding: 6rem 5%; }
+    .gallery-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 2.5rem; flex-wrap: wrap; gap: 1rem; }
+    .gallery-header .section-eyebrow { color: var(--sage-lt); margin-bottom: 0.4rem; }
+    .gallery-header .section-title { color: var(--white); margin-bottom: 0; }
+    .gallery-link { font-family: var(--font-mono); font-size: 0.72rem; color: var(--gold-lt); letter-spacing: 0.1em; text-transform: uppercase; display: flex; align-items: center; gap: 0.5rem; white-space: nowrap; transition: gap 0.2s; }
+    .gallery-link:hover { gap: 0.8rem; }
+    .gallery-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 260px 200px; gap: 6px; border-radius: 6px; overflow: hidden; }
+    .g-cell { position: relative; overflow: hidden; cursor: pointer; }
+    .g-cell:first-child { grid-row: 1 / 3; }
+    .g-cell img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease); }
+    .g-cell:hover img { transform: scale(1.06); }
+    .g-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(74,21,37,0.88), transparent 55%); display: flex; align-items: flex-end; padding: 1.2rem 1.4rem; }
+    .g-label { font-family: var(--font-display); font-size: 1rem; font-weight: 600; color: var(--white); line-height: 1.2; }
+    @media (max-width: 720px) { .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; } .g-cell:first-child { grid-row: auto; } .g-cell img { height: 200px; } }
+
+    /* ── VOLUNTEER BANNER ── */
+    #volunteer-banner {
+      padding: 0; position: relative; overflow: hidden; min-height: 420px;
+      display: flex; align-items: center;
+    }
+    .vb-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .vb-overlay { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(74,21,37,0.93) 0%, rgba(74,21,37,0.7) 60%, rgba(74,21,37,0.3) 100%); }
+    .vb-content { position: relative; z-index: 2; padding: 5rem 5%; max-width: 600px; }
+    .vb-content .section-eyebrow { color: var(--sage-lt); }
+    .vb-content .section-title { color: var(--white); }
+    .vb-content .section-body { color: rgba(255,255,255,0.65); margin-bottom: 2rem; }
+    .vb-stats { display: flex; gap: 2.5rem; margin-bottom: 2.5rem; flex-wrap: wrap; }
+    .vb-stat strong { font-family: var(--font-display); font-size: 2rem; font-weight: 700; color: var(--gold-lt); display: block; }
+    .vb-stat span { font-size: 0.75rem; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.08em; }
+
+    /* ── TESTIMONIALS ── */
+    #testimonials { padding: 7rem 5%; background: var(--mist); }
+    #testimonials .section-title { text-align: center; margin: 0 auto 3.5rem; max-width: 600px; }
+    #testimonials .section-eyebrow { text-align: center; }
+    .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+    .testi-card { background: var(--white); border-radius: 6px; padding: 2.2rem; box-shadow: 0 4px 20px rgba(74,21,37,0.07); position: relative; }
+    .testi-quote-mark { font-family: var(--font-display); font-size: 5rem; color: var(--gold); position: absolute; top: -18px; left: 18px; opacity: 0.2; line-height: 1; pointer-events: none; }
+    .testi-text { font-family: var(--font-display); font-size: 1.1rem; font-style: italic; color: var(--forest); line-height: 1.55; margin-bottom: 1.5rem; position: relative; z-index: 1; }
+    .testi-author { display: flex; align-items: center; gap: 0.9rem; }
+    .testi-avatar { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; background: var(--sage-lt); overflow: hidden; flex-shrink: 0; }
+    .testi-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .testi-name { font-weight: 600; font-size: 0.88rem; color: var(--forest); }
+    .testi-role { font-size: 0.75rem; color: var(--mid); margin-top: 0.1rem; }
+    @media (max-width: 800px) { .testi-grid { grid-template-columns: 1fr; } }
+
+    /* ── CTA ── */
+    #cta { padding: 8rem 5%; background: var(--forest); text-align: center; position: relative; overflow: hidden; }
+    #cta::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(226,109,92,0.09), transparent); }
+    .cta-inner { position: relative; z-index: 2; max-width: 620px; margin: 0 auto; }
+    .cta-tag { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--sage-lt); margin-bottom: 1.2rem; }
+    .cta-title { font-family: var(--font-display); font-size: clamp(2.2rem,5vw,3.8rem); font-weight: 600; color: var(--white); line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 1.2rem; }
+    .cta-title em { font-style: italic; color: var(--gold-lt); }
+    .cta-sub { font-size: 1rem; color: rgba(255,255,255,0.55); line-height: 1.7; margin-bottom: 2.5rem; }
+    .cta-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+    /* ── FOOTER ── */
+    footer { background: #111E18; padding: 5rem 5% 2rem; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; padding-bottom: 3.5rem; border-bottom: 1px solid rgba(255,255,255,0.06); margin-bottom: 2rem; }
+    .footer-brand p { font-size: 0.88rem; line-height: 1.65; color: rgba(255,255,255,0.4); max-width: 260px; margin-top: 1rem; }
+    .footer-reg { margin-top: 1.2rem; font-family: var(--font-mono); font-size: 0.68rem; color: rgba(255,255,255,0.2); line-height: 1.5; }
+    footer h5 { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 1.2rem; }
+    footer ul { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
+    footer ul a { font-size: 0.9rem; color: rgba(255,255,255,0.5); transition: color 0.2s; }
+    footer ul a:hover { color: var(--gold-lt); }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .footer-copy { font-size: 0.8rem; color: rgba(255,255,255,0.22); }
+    .footer-socials { display: flex; gap: 0.5rem; }
+    .social-btn { width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.12); display: flex; align-items: center; justify-content: center; font-size: 0.85rem; color: rgba(255,255,255,0.4); transition: border-color 0.2s, color 0.2s, background 0.2s; }
+    .social-btn:hover { border-color: var(--gold); color: var(--gold); background: rgba(226,109,92,0.08); }
+    @media (max-width: 800px) { .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; } }
+    @media (max-width: 500px) { .footer-grid { grid-template-columns: 1fr; } }
+
+    /* ── SCROLL REVEALS ── */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.65s var(--ease), transform 0.65s var(--ease); }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal-left { opacity: 0; transform: translateX(-28px); transition: opacity 0.65s var(--ease), transform 0.65s var(--ease); }
+    .reveal-left.visible { opacity: 1; transform: none; }
+    .reveal-right { opacity: 0; transform: translateX(28px); transition: opacity 0.65s var(--ease), transform 0.65s var(--ease); }
+    .reveal-right.visible { opacity: 1; transform: none; }
+    .reveal-d1 { transition-delay: 0.1s; } .reveal-d2 { transition-delay: 0.2s; } .reveal-d3 { transition-delay: 0.3s; } .reveal-d4 { transition-delay: 0.4s; }
+    @media (prefers-reduced-motion: reduce) { .reveal,.reveal-left,.reveal-right { opacity:1!important; transform:none!important; } }
+  </style>
+</head>
+<body >
+
+<!-- Global Loader -->
+<div id="global-loader">
+  <div class="loader-circle"></div>
+  <div class="loader-text">Stackly</div>
+</div>
+<script>
+  if (sessionStorage.getItem('stackly_loaded')) {
+    document.getElementById('global-loader').style.display = 'none';
+  } else {
+    sessionStorage.setItem('stackly_loaded', 'true');
+  }
+</script>
+
+
+<!-- ═══ NAV ═══════════════════════════════════════════ -->
+<nav>
+  <a href="index.html" class="nav-logo" style="display:flex; align-items:center;"><img src="stackly_all_green.webp" alt="Stackly Logo" class="nav-logo-img"></a>
+  <ul class="nav-links">
+    <li><a href="index.html">🏠 Home</a></li>
+    <li><a href="about.html">📖 About Us</a></li>
+    <li><a href="events.html">📅 Events</a></li>
+    <li><a href="farmer.html">🌾 Farmer</a></li>
+    <li><a href="volunteer.html">🤝 Volunteer</a></li>
+    <li><a href="contact.html">📞 Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="login.html" class="nav-login">Log In</a>
+    <a href="donate.html" class="nav-cta">Donate Now</a>
+  </div>
+  <div class="nav-hamburger" onclick="toggleMobileMenu()" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<div class="nav-mobile-menu" id="mobileMenu">
+  <a href="index.html" style="font-weight:600;">🏠 Home</a>
+  <a href="about.html">📖 About Us</a>
+  <a href="events.html">📅 Events</a>
+  <a href="farmer.html">🌾 Farmer</a>
+  <a href="volunteer.html">🤝 Volunteer</a>
+  <a href="contact.html">📞 Contact</a>
+  <div style="margin-top:1.5rem; display:flex; flex-direction:column; gap:0.8rem; border-top:1px solid #2A1C12; padding-top:1rem;">
+    <a href="login.html" style="color:var(--mist); font-weight:600; border:none; padding:0;">🔑 Log In</a>
+    <a href="register.html" style="color:var(--mist); font-weight:600; border:none; padding:0;">📝 Create Account</a>
+    <a href="donate.html" style="color:var(--gold);font-weight:600; border:none; padding:0;">💖 Donate Now →</a>
+  </div>
+</div>
+
+<!-- ═══ HERO — BACKGROUND VIDEO ═══════════════════════ -->
+<section id="hero">
+  <!-- Cinematic countryside / rural India background video from Mixkit (free) -->
+  <div class="hero-slideshow">
+    <img class="hero-slide" src="assets/images/rural_education_1781667780700.webp" alt="Rural Education">
+    <img class="hero-slide" src="assets/images/medical_camp_1781667794677.webp" alt="Medical Camp">
+    <img class="hero-slide" src="assets/images/indian_farmers_1781667766294.webp" alt="Farmers">
+    <img class="hero-slide" src="assets/images/community_gathering_1781668628073.webp" alt="Community Gathering">
+  </div>
+  <div class="hero-overlay"></div>
+
+  <div class="hero-left fade-in">
+    <div class="hero-eyebrow">Est. 2008 · Karnataka, India</div>
+    <h1 class="hero-headline">
+      Dignity is not<br>a privilege.<br><em>It's a right.</em>
+    </h1>
+    <p class="hero-sub">
+      Social Welfare Foundation works at the intersection of education, health, and livelihoods — building futures with communities that history has left behind.
+    </p>
+    <div class="hero-actions">
+      <a href="donate.html" class="btn-primary">Make a Donation</a>
+      <a href="404.html" class="btn-ghost">Our Story</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-val">48K+</div><div class="stat-lbl">Lives Impacted</div></div>
+      <div><div class="stat-val">120+</div><div class="stat-lbl">Villages Reached</div></div>
+      <div><div class="stat-val">92%</div><div class="stat-lbl">Fund Utilisation</div></div>
+    </div>
+  </div>
+
+  <div class="hero-right fade-in float-anim">
+    <div class="prog-card-mini reveal-right reveal-d1">
+      <div class="pcm-icon">📚</div>
+      <div class="pcm-info"><h4>Girls' Education Drive</h4><p>1,200 scholarships disbursed this year</p></div>
+      <span class="pcm-badge">Active</span>
+    </div>
+    <div class="prog-card-mini reveal-right reveal-d2">
+      <div class="pcm-icon">🌾</div>
+      <div class="pcm-info"><h4>Bhoomi Farmer Program</h4><p>Organic training across 34 districts</p></div>
+      <span class="pcm-badge orange">Ongoing</span>
+    </div>
+    <div class="prog-card-mini reveal-right reveal-d3">
+      <div class="pcm-icon">🏥</div>
+      <div class="pcm-info"><h4>Mobile Health Clinics</h4><p>Next camp: Chamarajanagar, July 3</p></div>
+      <span class="pcm-badge sky">Upcoming</span>
+    </div>
+    <div class="prog-card-mini reveal-right reveal-d4">
+      <div class="pcm-icon">💧</div>
+      <div class="pcm-info"><h4>Clean Water Initiative</h4><p>58 borewell projects completed</p></div>
+      <span class="pcm-badge">Done</span>
+    </div>
+  </div>
+
+  <div class="hero-arc">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,60 Q720,0 1440,60 L1440,60 L0,60 Z" fill="#F7F3EC"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ═══ TRUSTED ════════════════════════════════════════ -->
+<section id="trusted">
+  <span class="trusted-label">Trusted by</span>
+  <div class="trusted-names">
+    <span>Karnataka Rural Dept</span>
+    <span>EduTech India</span>
+    <span>AgriCorp Trust</span>
+    <span>Global Health Alliance</span>
+    <span>50+ Panchayats</span>
+  </div>
+</section>
+
+<!-- ═══ WHO WE ARE ════════════════════════════════════ -->
+<section id="who">
+  <div class="who-img-wrap reveal-left">
+    <img src="assets/images/foundation_team.webp" alt="Image" loading="lazy"/>
+    <div class="who-img-accent"></div>
+  </div>
+  <div class="reveal-right">
+    <div class="section-eyebrow">Who We Are</div>
+    <h2 class="section-title slide-up">A collective force for grassroots change.</h2>
+    <p class="section-body">Founded in 2008 by passionate local educators, Social Welfare Foundation began with a simple belief: that no one should be held back by the circumstances of their birth.</p>
+    <p class="section-body" style="margin-top:1rem;">Today we've grown into a network of 120+ full-time staff and 5,000+ volunteers working at the crucial intersection of education, sustainable livelihoods, and preventive healthcare — reaching the most underserved corners of rural Karnataka.</p>
+    <div class="who-mini-stats">
+      <div><div class="mini-stat-val">18+</div><div class="mini-stat-lbl">Years of Impact</div></div>
+      <div><div class="mini-stat-val">48K+</div><div class="mini-stat-lbl">Lives Impacted</div></div>
+      <div><div class="mini-stat-val">34</div><div class="mini-stat-lbl">Districts Active</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PROGRAMMES WITH IMAGES ═══════════════════════ -->
+<section id="programs" style="padding:7rem 8%; background:var(--mist);">
+  <div class="reveal" style="max-width:640px;">
+    <div class="section-eyebrow" style="color:var(--saffron);">Our Approach</div>
+    <h2 class="section-title" style="color:var(--soil);">Six pillars. One mission.</h2>
+    <p class="section-body" style="color:var(--subtext);">We address rural poverty through interconnected programmes ensuring holistic, lasting development for every family we reach.</p>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(min(100%, 320px), 1fr));gap:2.5rem; align-items: stretch; margin-top:3.5rem;">
+    <div class="story-card zoom-in" style="padding:0; overflow:hidden; border:none; border-top:4px solid var(--saffron); display: flex; flex-direction: column; background:var(--white); box-shadow:0 4px 15px rgba(0,0,0,0.05); border-radius:6px;">
+      <div style="height:200px; width:100%; overflow:hidden;">
+        <img src="assets/images/community_gathering.webp" alt="Community First" style="width:100%; height:100%; object-fit:cover; transition:transform 0.3s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+      </div>
+      <div style="padding:2rem; display: flex; flex-direction: column; flex-grow: 1;">
+        <div style="font-family:var(--font-mono);font-size:0.7rem;color:var(--saffron);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:0.75rem;">01 · Ownership</div>
+        <h3 style="font-family:var(--font-display);font-size:1.3rem;font-weight:700;color:var(--soil);margin-bottom:0.5rem;">Community First</h3>
+        <p style="font-size:0.95rem;color:var(--subtext);line-height:1.7;margin-bottom:1.5rem;">Every project begins with a local gram sabha — ensuring decisions rest with the people most affected, not the donor.</p>
+        <a href="404.html" class="btn-primary" style="font-size:0.85rem;padding:0.6rem 1.4rem; margin-top: auto; text-align: center;">Learn more →</a>
+      </div>
+    </div>
+    <div class="story-card zoom-in" style="padding:0; overflow:hidden; border:none; border-top:4px solid var(--saffron); display: flex; flex-direction: column; background:var(--white); box-shadow:0 4px 15px rgba(0,0,0,0.05); border-radius:6px;">
+      <div style="height:200px; width:100%; overflow:hidden;">
+        <img src="assets/images/approach_education.webp" alt="Girls' Education" style="width:100%; height:100%; object-fit:cover; transition:transform 0.3s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+      </div>
+      <div style="padding:2rem; display: flex; flex-direction: column; flex-grow: 1;">
+        <div style="font-family:var(--font-mono);font-size:0.7rem;color:var(--saffron);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:0.75rem;">02 · Knowledge</div>
+        <h3 style="font-family:var(--font-display);font-size:1.3rem;font-weight:700;color:var(--soil);margin-bottom:0.5rem;">Girls' Education</h3>
+        <p style="font-size:0.95rem;color:var(--subtext);line-height:1.7;margin-bottom:1.5rem;">1,200 scholarships disbursed this year, supporting first-generation learners with safe hostels and dedicated mentorship.</p>
+        <a href="404.html" class="btn-primary" style="font-size:0.85rem;padding:0.6rem 1.4rem; margin-top: auto; text-align: center;">Learn more →</a>
+      </div>
+    </div>
+    <div class="story-card zoom-in" style="padding:0; overflow:hidden; border:none; border-top:4px solid var(--saffron); display: flex; flex-direction: column; background:var(--white); box-shadow:0 4px 15px rgba(0,0,0,0.05); border-radius:6px;">
+      <div style="height:200px; width:100%; overflow:hidden;">
+        <img src="assets/images/approach_farming.webp" alt="Bhoomi Farmer Program" style="width:100%; height:100%; object-fit:cover; transition:transform 0.3s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+      </div>
+      <div style="padding:2rem; display: flex; flex-direction: column; flex-grow: 1;">
+        <div style="font-family:var(--font-mono);font-size:0.7rem;color:var(--saffron);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:0.75rem;">03 · Livelihoods</div>
+        <h3 style="font-family:var(--font-display);font-size:1.3rem;font-weight:700;color:var(--soil);margin-bottom:0.5rem;">Bhoomi Farmer Program</h3>
+        <p style="font-size:0.95rem;color:var(--subtext);line-height:1.7;margin-bottom:1.5rem;">Organic training across 34 districts with soil testing, crop diversification, and direct market linkages for smallholders.</p>
+        <a href="404.html" class="btn-primary" style="font-size:0.85rem;padding:0.6rem 1.4rem; margin-top: auto; text-align: center;">Learn more →</a>
+      </div>
+    </div>
+    <div class="story-card zoom-in" style="padding:0; overflow:hidden; border:none; border-top:4px solid var(--saffron); display: flex; flex-direction: column; background:var(--white); box-shadow:0 4px 15px rgba(0,0,0,0.05); border-radius:6px;">
+      <div style="height:200px; width:100%; overflow:hidden;">
+        <img src="assets/images/approach_health.webp" alt="Mobile Health Clinics" style="width:100%; height:100%; object-fit:cover; transition:transform 0.3s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+      </div>
+      <div style="padding:2rem; display: flex; flex-direction: column; flex-grow: 1;">
+        <div style="font-family:var(--font-mono);font-size:0.7rem;color:var(--saffron);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:0.75rem;">04 · Wellness</div>
+        <h3 style="font-family:var(--font-display);font-size:1.3rem;font-weight:700;color:var(--soil);margin-bottom:0.5rem;">Mobile Health Clinics</h3>
+        <p style="font-size:0.95rem;color:var(--subtext);line-height:1.7;margin-bottom:1.5rem;">Preventive care and maternal health screenings delivered directly to remote villages by fully equipped mobile units.</p>
+        <a href="404.html" class="btn-primary" style="font-size:0.85rem;padding:0.6rem 1.4rem; margin-top: auto; text-align: center;">Learn more →</a>
+      </div>
+    </div>
+    <div class="story-card zoom-in" style="padding:0; overflow:hidden; border:none; border-top:4px solid var(--saffron); display: flex; flex-direction: column; background:var(--white); box-shadow:0 4px 15px rgba(0,0,0,0.05); border-radius:6px;">
+      <div style="height:200px; width:100%; overflow:hidden;">
+        <img src="assets/images/clean_water.webp" alt="Clean Water Initiative" style="width:100%; height:100%; object-fit:cover; transition:transform 0.3s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+      </div>
+      <div style="padding:2rem; display: flex; flex-direction: column; flex-grow: 1;">
+        <div style="font-family:var(--font-mono);font-size:0.7rem;color:var(--saffron);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:0.75rem;">05 · Environment</div>
+        <h3 style="font-family:var(--font-display);font-size:1.3rem;font-weight:700;color:var(--soil);margin-bottom:0.5rem;">Clean Water Initiative</h3>
+        <p style="font-size:0.95rem;color:var(--subtext);line-height:1.7;margin-bottom:1.5rem;">58 borewell projects completed across drought-prone taluks, providing safe drinking water to over 22,000 people.</p>
+        <a href="404.html" class="btn-primary" style="font-size:0.85rem;padding:0.6rem 1.4rem; margin-top: auto; text-align: center;">Learn more →</a>
+      </div>
+    </div>
+    <div class="story-card zoom-in" style="padding:0; overflow:hidden; border:none; border-top:4px solid var(--saffron); display: flex; flex-direction: column; background:var(--white); box-shadow:0 4px 15px rgba(0,0,0,0.05); border-radius:6px;">
+      <div style="height:200px; width:100%; overflow:hidden;">
+        <img src="assets/images/approach_elderly.webp" alt="Elderly Support" style="width:100%; height:100%; object-fit:cover; transition:transform 0.3s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+      </div>
+      <div style="padding:2rem; display: flex; flex-direction: column; flex-grow: 1;">
+        <div style="font-family:var(--font-mono);font-size:0.7rem;color:var(--saffron);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:0.75rem;">06 · Dignity</div>
+        <h3 style="font-family:var(--font-display);font-size:1.3rem;font-weight:700;color:var(--soil);margin-bottom:0.5rem;">Elderly Support</h3>
+        <p style="font-size:0.95rem;color:var(--subtext);line-height:1.7;margin-bottom:1.5rem;">Pensions, regular medical check-ups, and community spaces for elders who have been left without family support.</p>
+        <a href="404.html" class="btn-primary" style="font-size:0.85rem;padding:0.6rem 1.4rem; margin-top: auto; text-align: center;">Learn more →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ IMPACT NUMBERS ════════════════════════════════ -->
+<section id="impact">
+  <div class="reveal"><div class="impact-val">48K+</div><div class="impact-lbl">Lives Impacted</div></div>
+  <div class="reveal reveal-d1"><div class="impact-val">120+</div><div class="impact-lbl">Villages Reached</div></div>
+  <div class="reveal reveal-d2"><div class="impact-val">92%</div><div class="impact-lbl">Fund Utilisation</div></div>
+  <div class="reveal reveal-d3"><div class="impact-val">5K+</div><div class="impact-lbl">Active Volunteers</div></div>
+</section>
+
+<!-- ═══ FEATURED PROJECTS ════════════════════════════ -->
+<section id="featured-projects">
+  <div class="fp-header reveal">
+    <div>
+      <div class="section-eyebrow">Featured Projects</div>
+      <h2 class="section-title" style="margin-bottom:0;">Projects Making Waves</h2>
+    </div>
+    <a href="404.html" class="fp-view-all">View All Projects →</a>
+  </div>
+  <div class="fp-grid">
+
+    <!-- Large featured card -->
+    <div class="fp-card large reveal reveal-d1">
+      <div class="fp-img-wrap">
+        <img src="assets/images/indian_farmers_1781667766294.webp" alt="Image" loading="lazy"/>
+        <span class="fp-category">Livelihoods</span>
+        <span class="fp-status ongoing">Ongoing</span>
+      </div>
+      <div class="fp-body">
+        <h3>Bhoomi Organic Farming Transformation</h3>
+        <p>Across 34 districts of Karnataka, our agronomists work shoulder-to-shoulder with 8,400 smallholder farmers, transitioning degraded land to certified organic cultivation. The program includes free soil testing, seasonal crop planning, natural pest management workshops, and direct linkages to urban organic markets — ensuring farmers earn 40% more on average.</p>
+        <div class="fp-meta">
+          <span class="fp-district">📍 34 Districts, Karnataka</span>
+          <a href="404.html" class="fp-arrow">→</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Regular cards -->
+    <div class="fp-card reveal reveal-d2">
+      <div class="fp-img-wrap">
+        <img src="assets/images/rural_education_1781667780700.webp" alt="Image" loading="lazy"/>
+        <span class="fp-category">Education</span>
+        <span class="fp-status active">Active</span>
+      </div>
+      <div class="fp-body">
+        <h3>Shikhara Girls' Scholarship Fund</h3>
+        <p>Providing end-to-end support — tuition, hostel, uniforms, and mentoring — to girls from brick kiln and agricultural labourer families who have never had a family member complete schooling.</p>
+        <div class="fp-meta">
+          <span class="fp-district">📍 Mysuru, Mandya, Chamarajanagar</span>
+          <a href="404.html" class="fp-arrow">→</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="fp-card reveal reveal-d3">
+      <div class="fp-img-wrap">
+        <img src="assets/images/medical_camp_1781667794677.webp" alt="Image" loading="lazy"/>
+        <span class="fp-category">Healthcare</span>
+        <span class="fp-status upcoming">Upcoming</span>
+      </div>
+      <div class="fp-body">
+        <h3>Aarogya Mobile Health Camps</h3>
+        <p>A fleet of 6 mobile clinics conducts monthly health camps covering general medicine, maternal care, eye check-ups, and immunisation — reaching villages more than 30 km from the nearest PHC.</p>
+        <div class="fp-meta">
+          <span class="fp-district">📍 Next: Chamarajanagar, Jul 3</span>
+          <a href="404.html" class="fp-arrow">→</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="fp-card reveal reveal-d1">
+      <div class="fp-img-wrap">
+        <img src="assets/images/skill_training.webp" alt="Image" loading="lazy"/>
+        <span class="fp-category">Empowerment</span>
+        <span class="fp-status active">Active</span>
+      </div>
+      <div class="fp-body">
+        <h3>Shakti Women's Skill Centres</h3>
+        <p>Three residential skill centres teaching tailoring, food processing, and digital literacy to women in the 18–40 age group. Graduates earn a steady livelihood within 3 months of completing the 6-week residential course.</p>
+        <div class="fp-meta">
+          <span class="fp-district">📍 Hubballi, Belagavi, Dharwad</span>
+          <a href="404.html" class="fp-arrow">→</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="fp-card reveal reveal-d2">
+      <div class="fp-img-wrap">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/9/93/India_-_Sights_%26_Culture_-_32_-_woman_fetching_water_%282458024353%29.jpg" alt="Women fetching water from borewell" loading="lazy"/>
+        <span class="fp-category">Environment</span>
+        <span class="fp-status active">Active</span>
+      </div>
+      <div class="fp-body">
+        <h3>Jala Jeevan Clean Water Drive</h3>
+        <p>58 borewell projects completed in drought-prone taluks. Each installation includes a community water committee, a rainwater harvesting structure, and quarterly water quality testing by our field teams.</p>
+        <div class="fp-meta">
+          <span class="fp-district">📍 Kolar, Tumkur, Chikkaballapur</span>
+          <a href="404.html" class="fp-arrow">→</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ UPCOMING EVENTS ═══════════════════════════════ -->
+<section id="events">
+  <div class="reveal">
+    <div class="section-eyebrow">What's Happening</div>
+    <h2 class="section-title slide-up">Upcoming Events</h2>
+  </div>
+  <div class="events-grid">
+    <div class="event-row reveal reveal-d1">
+      <div class="event-date"><div class="event-day">03</div><div class="event-mon">Jul</div></div>
+      <div class="event-info">
+        <h4>Aarogya Health Camp — Chamarajanagar</h4>
+        <p>Free general check-ups, maternal screening, and eye care for 500+ villagers from 7 hamlets.</p>
+        <div class="event-loc">📍 Panchayat Ground, Yelandur</div>
+      </div>
+    </div>
+    <div class="event-row reveal reveal-d2">
+      <div class="event-date"><div class="event-day">10</div><div class="event-mon">Jul</div></div>
+      <div class="event-info">
+        <h4>Bhoomi Farmer Workshop — Mysuru</h4>
+        <p>Hands-on natural farming workshop covering soil amendment, companion planting and compost preparation.</p>
+        <div class="event-loc">📍 Krishi Vigyan Kendra, Mysuru</div>
+      </div>
+    </div>
+    <div class="event-row reveal reveal-d1">
+      <div class="event-date"><div class="event-day">18</div><div class="event-mon">Jul</div></div>
+      <div class="event-info">
+        <h4>Shikhara Scholarship Ceremony 2026</h4>
+        <p>Annual scholarship disbursal ceremony honouring 240 girl scholars from across 12 districts.</p>
+        <div class="event-loc">📍 Town Hall, Mysuru</div>
+      </div>
+    </div>
+    <div class="event-row reveal reveal-d2">
+      <div class="event-date"><div class="event-day">25</div><div class="event-mon">Jul</div></div>
+      <div class="event-info">
+        <h4>Volunteer Orientation — Bengaluru</h4>
+        <p>Introductory session for new volunteers. Learn about active projects and sign up for field deployments.</p>
+        <div class="event-loc">📍 SWF Office, Koramangala, Bengaluru</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FEATURED STORY ════════════════════════════════ -->
+<section id="story">
+  <div class="story-img reveal-left">
+    <img src="assets/images/student_portrait.webp" alt="Image" loading="lazy"/>
+  </div>
+  <div class="reveal-right">
+    <div class="story-tag">Story of Change</div>
+    <blockquote class="story-quote">
+      "The scholarship didn't just give me books. It gave me the right to dream."
+    </blockquote>
+    <p class="story-body">Before the foundation intervened, Ananya was pulling 12-hour shifts in a local brick kiln to support her family. A neighbour told her about the Shikhara scholarship; she applied on a torn notebook page. Today she is a first-generation college student pursuing Computer Science at a Mysuru engineering college — and mentors 14 other girls in her village every weekend.</p>
+    <p class="story-body" style="margin-top:0.8rem;">Her story is one of 250,000 we carry with us every day.</p>
+    <div class="story-attr">
+      <div class="story-line"></div>
+      <div><div class="story-name">Ananya G.</div><div class="story-role">Shikhara Scholar, Class of '25 · Chamarajanagar</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ GALLERY MOSAIC ════════════════════════════════ -->
+<section id="gallery">
+  <div class="gallery-header reveal">
+    <div>
+      <div class="section-eyebrow">In the Field</div>
+      <h2 class="section-title" style="color:var(--white);margin-bottom:0;">Initiatives in Action</h2>
+    </div>
+    <a href="events.html" class="gallery-link">View All →</a>
+  </div>
+  <div class="gallery-grid reveal">
+    <div class="g-cell">
+      <img src="assets/images/event_farmer.webp" alt="Image" loading="lazy"/>
+      <div class="g-overlay"><span class="g-label">Sustainable Farming Across Karnataka</span></div>
+    </div>
+    <div class="g-cell">
+      <img src="assets/images/gallery_classroom.webp" alt="Image" loading="lazy"/>
+      <div class="g-overlay"><span class="g-label">Next Gen Leaders</span></div>
+    </div>
+    <div class="g-cell">
+      <img src="assets/images/event_health.webp" alt="Image" loading="lazy"/>
+      <div class="g-overlay"><span class="g-label">Healthcare Access</span></div>
+    </div>
+    <div class="g-cell">
+      <img src="assets/images/skill_training.webp" alt="Image" loading="lazy"/>
+      <div class="g-overlay"><span class="g-label">Women Empowerment</span></div>
+    </div>
+    <div class="g-cell">
+      <img src="assets/images/elderly_care_1781667806590.webp" alt="Image" loading="lazy"/>
+      <div class="g-overlay"><span class="g-label">Dignity for Elders</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ VOLUNTEER BANNER WITH IMAGE ══════════════════ -->
+<section id="volunteer-banner">
+  <img class="vb-img" src="assets/images/community_gathering.webp" alt="Image" loading="lazy"/>
+  <div class="vb-overlay"></div>
+  <div class="vb-content reveal">
+    <div class="section-eyebrow" style="color:var(--sage-lt);">Join Our Movement</div>
+    <h2 class="section-title" style="color:var(--white);">Become a Volunteer</h2>
+    <p class="section-body" style="color:rgba(255,255,255,0.65);margin-bottom:1.8rem;">Whether you're a teacher, doctor, engineer, or storyteller — there's a role for your skills in the villages that need them most. Weekend deployments, virtual support, and full-time fellowships available.</p>
+    <div class="vb-stats">
+      <div class="vb-stat"><strong>5,200+</strong><span>Active Volunteers</span></div>
+      <div class="vb-stat"><strong>34</strong><span>Districts Active</span></div>
+      <div class="vb-stat"><strong>48hrs</strong><span>Avg. Onboarding Time</span></div>
+    </div>
+    <a href="volunteer.html" class="btn-primary">Apply to Volunteer</a>
+  </div>
+</section>
+
+<!-- ═══ TESTIMONIALS ══════════════════════════════════ -->
+<section id="testimonials">
+  <div class="reveal">
+    <div class="section-eyebrow" style="text-align:center;">What People Say</div>
+    <h2 class="section-title" style="text-align:center;max-width:580px;margin-left:auto;margin-right:auto;">Voices from our community</h2>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card reveal reveal-d1">
+      <div class="testi-quote-mark">"</div>
+      <p class="testi-text">Before the Jala Jeevan project, our women walked 6 km each morning for water. Now we have clean water 50 metres from our homes. The foundation didn't just build a borewell — they built our time back.</p>
+      <div class="testi-author">
+        <div class="testi-avatar"><img src="assets/images/student_portrait.webp" alt="Image" loading="lazy"/></div>
+        <div><div class="testi-name">Lakshmi B.</div><div class="testi-role">Gram Panchayat Member, Kolar</div></div>
+      </div>
+    </div>
+    <div class="testi-card reveal reveal-d2">
+      <div class="testi-quote-mark">"</div>
+      <p class="testi-text">The Bhoomi program taught me to read my soil, not just my seasons. My yield is up 38% and I no longer go into debt every June buying chemical fertilisers I couldn't afford.</p>
+      <div class="testi-author">
+        <div class="testi-avatar"><img src="assets/images/student_portrait.webp" alt="Image" loading="lazy"/></div>
+        <div><div class="testi-name">Ramu K.</div><div class="testi-role">Smallholder Farmer, Tumkur</div></div>
+      </div>
+    </div>
+    <div class="testi-card reveal reveal-d3">
+      <div class="testi-quote-mark">"</div>
+      <p class="testi-text">Volunteering with the mobile clinic changed how I practise medicine. In a city hospital I treat symptoms. In those villages I understood for the first time what it means to treat a whole person.</p>
+      <div class="testi-author">
+        <div class="testi-avatar"><img src="assets/images/student_portrait.webp" alt="Image" loading="lazy"/></div>
+        <div><div class="testi-name">Dr. Priya S.</div><div class="testi-role">Volunteer Physician, Bengaluru</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA ════════════════════════════════════════════ -->
+<section id="cta">
+  <div class="cta-inner reveal">
+    <div class="cta-tag">Join the Movement</div>
+    <h2 class="cta-title">Ready to make a<br><em>real difference?</em></h2>
+    <p class="cta-sub">Join a community of 5,000+ donors and volunteers transforming lives across rural India. Every rupee, every hour matters.</p>
+    <div class="cta-btns">
+      <a href="donate.html" class="btn-primary">Donate Now</a>
+      <a href="volunteer.html" class="btn-ghost">Become a Volunteer</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ════════════════════════════════════════ -->
+<footer id="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo" style="display:flex; align-items:center;"><img src="stackly_all_green.webp" alt="Stackly Logo" class="nav-logo-img"></a>
+        <p>Working at the intersection of education, health, and livelihoods since 2008. Building futures with communities that history has left behind.</p>
+        <div style="display:flex; gap:1.2rem; margin-top:1.5rem;">
+  <a href="404.html" style="color:var(--mist); opacity:0.8; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.8'" title="Facebook">
+    <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
+  </a>
+  <a href="404.html" style="color:var(--mist); opacity:0.8; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.8'" title="Instagram">
+    <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.4 5.6 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.6 18.4 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25zM12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+  </a>
+  <a href="404.html" style="color:var(--mist); opacity:0.8; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.8'" title="Twitter">
+    <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+  </a>
+  <a href="404.html" style="color:var(--mist); opacity:0.8; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.8'" title="LinkedIn">
+    <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+  </a>
+  <a href="404.html" style="color:var(--mist); opacity:0.8; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.8'" title="YouTube">
+    <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M21.58 7.19c-.23-.86-.91-1.54-1.77-1.77C18.25 5 12 5 12 5s-6.25 0-7.81.42c-.86.23-1.54.91-1.77 1.77C2 8.75 2 12 2 12s0 3.25.42 4.81c.23.86.91 1.54 1.77 1.77C5.75 19 12 19 12 19s6.25 0 7.81-.42c.86-.23 1.54-.91 1.77-1.77C22 15.25 22 12 22 12s0-3.25-.42-4.81zM10 15V9l5.2 3-5.2 3z"/></svg>
+  </a>
+</div>
+      </div>
+      <div class="footer-col">
+        <h5>Quick Links</h5>
+        <ul>
+          <li><a href="about.html">📖 About Us</a></li>
+          <li><a href="events.html">📅 Events & Updates</a></li>
+          <li><a href="contact.html">📞 Contact Us</a></li>
+          <li><a href="volunteer.html">🤝 Volunteer</a></li>
+          <li><a href="donate.html">💖 Donate Now</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Past Events</h5>
+        <ul>
+          <li><a href="events.html#past-events">Rural Education Summit</a></li>
+          <li><a href="events.html#past-events">Women in Tech</a></li>
+          <li><a href="events.html#past-events">Mega Medical Camp</a></li>
+          <li><a href="events.html#past-events">Back-to-School Drive</a></li>
+          <li><a href="events.html#past-events">Clean Water Project</a></li>
+          <li><a href="events.html#past-events">Seed Distribution</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contact Info</h5>
+        <ul style="list-style:none; padding:0; display:flex; flex-direction:column; gap:0.8rem; font-size:0.9rem; color:var(--mist); line-height:1.5;">
+          <li style="display:flex; gap:0.5rem; align-items:flex-start;"><span style="color:var(--gold);">📍</span> <a href="https://maps.google.com/?q=MMR+Complex,+Chinna+Thirupathi,+Salem,+Tamil+Nadu+636008" target="_blank" style="color:var(--mist); text-decoration:none; opacity:0.8; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.8'">MMR Complex, Chinna Thirupathi,<br>near Chinna Muniyappan Kovil,<br>Salem, Tamil Nadu 636008</a></li>
+          <li style="display:flex; gap:0.5rem; align-items:center;"><span style="color:var(--gold);">📞</span> <a href="tel:+919876543210" style="color:var(--mist); text-decoration:none; opacity:0.8; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.8'">+91 98765 43210</a></li>
+          <li style="display:flex; gap:0.5rem; align-items:center;"><span style="color:var(--gold);">✉️</span> <a href="mailto:hello@stackly.com" style="color:var(--mist); text-decoration:none; opacity:0.8; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.8'">hello@stackly.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 Stackly. All rights reserved.</div>
+      <div class="footer-legal" style="display: flex; gap: 1rem; font-size: 0.8rem; justify-content: flex-end;">
+        <a href="privacy.html" style="color:var(--mist, #F5EBEB); text-decoration:none; opacity:0.8; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.8'">Privacy Policy</a>
+        <a href="terms.html" style="color:var(--mist, #F5EBEB); text-decoration:none; opacity:0.8; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.8'">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+<script>
+  const observer = new IntersectionObserver(
+    entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } }),
+    { threshold: 0.1 }
+  );
+  document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el => observer.observe(el));
+</script>
+<script src="script.js?v=2"></script>
+
+<script>
+/* ── INTERSECTION OBSERVER: triggers .in-view on scroll ── */
+(function() {
+  const targets = document.querySelectorAll(
+    '.anim-fade-up, .anim-fade-down, .anim-fade-left, .anim-fade-right, .anim-scale, .anim-rotate, .section-title'
+  );
+  if (!targets.length) return;
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in-view');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  targets.forEach(t => observer.observe(t));
+
+  /* ── RIPPLE EFFECT ── */
+  document.querySelectorAll('.ripple-btn').forEach(btn => {
+    btn.addEventListener('click', function(e) {
+      const rect = this.getBoundingClientRect();
+      const r = document.createElement('span');
+      const size = Math.max(rect.width, rect.height);
+      r.className = 'ripple-circle';
+      r.style.cssText = 'width:'+size+'px;height:'+size+'px;left:'+(e.clientX-rect.left-size/2)+'px;top:'+(e.clientY-rect.top-size/2)+'px;';
+      this.appendChild(r);
+      setTimeout(() => r.remove(), 650);
+    });
+  });
+
+  /* ── COUNTER ANIMATION ── */
+  document.querySelectorAll('[data-count]').forEach(el => {
+    const io = new IntersectionObserver(entries => {
+      if (entries[0].isIntersecting) {
+        const target = +el.getAttribute('data-count');
+        const suffix = el.getAttribute('data-suffix') || '';
+        let start = 0;
+        const step = target / 60;
+        const timer = setInterval(() => {
+          start = Math.min(start + step, target);
+          el.textContent = Math.floor(start).toLocaleString('en-IN') + suffix;
+          if (start >= target) clearInterval(timer);
+        }, 18);
+        io.unobserve(el);
+      }
+    });
+    io.observe(el);
+  });
+
+  /* ── NAVBAR SCROLL EFFECT ── */
+  const nav = document.querySelector('nav');
+  if (nav) {
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 60) {
+        nav.style.backdropFilter = 'blur(18px)';
+        nav.style.boxShadow = '0 4px 30px rgba(0,0,0,0.3)';
+      } else {
+        nav.style.backdropFilter = 'blur(12px)';
+        nav.style.boxShadow = 'none';
+      }
+    }, { passive: true });
+  }
+})();
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

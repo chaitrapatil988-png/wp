@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard – Social Welfare Foundation</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink:        #2D1A06;
+    --earth:      #4A2808; /* Deep Burgundy to match site */
+    --sage:       #C0712E; /* Soft Blush to match site */
+    --gold:       #D4AF37;
+    --cream:      #FDF6EE; /* Mist */
+    --warm-white: #FFFFFF; /* Ivory */
+    --muted:      #8A8A8A;
+    --border:     #EDD5B3;
+    --error:      #B5432A;
+    --sidebar-w:  240px;
+    --display: 'Playfair Display', Georgia, serif;
+    --body:    'DM Sans', system-ui, sans-serif;
+    --mono:    'DM Mono', monospace;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { max-width: 100vw; overflow-x: hidden; }
+  body { font-family: var(--body); background: var(--cream); color: var(--ink); display: flex; min-height: 100vh; }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    width: var(--sidebar-w);
+    background: var(--ink);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0; left: 0; bottom: 0;
+    z-index: 50;
+    overflow-y: auto;
+  }
+  .sidebar-brand {
+    padding: 1.6rem 1.4rem;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    display: flex; align-items: center; gap: 8px;
+    text-decoration: none;
+  }
+  .sidebar-brand img { height: 50px; width: auto; object-fit: contain; filter: brightness(0) invert(1); }
+  .sidebar-nav { padding: 1.2rem 0; flex: 1; }
+  .nav-section-label {
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.28);
+    padding: 0.8rem 1.4rem 0.3rem;
+  }
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 1.4rem;
+    cursor: pointer;
+    color: rgba(255,255,255,0.58);
+    font-size: 0.88rem;
+    font-weight: 500;
+    transition: background 0.15s, color 0.15s;
+    border-left: 3px solid transparent;
+    text-decoration: none;
+  }
+  .nav-item:hover { background: rgba(255,255,255,0.05); color: #fff; }
+  .nav-item.active { background: rgba(224,123,57,0.15); color: #fff; border-left: 3px solid var(--sage); }
+  .nav-icon { font-size: 1rem; width: 20px; text-align: center; }
+  .nav-badge {
+    margin-left: auto;
+    background: var(--gold);
+    color: var(--ink);
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 99px;
+  }
+  .sidebar-user {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding: 1.2rem 1.4rem;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .user-avatar {
+    width: 34px; height: 34px;
+    background: var(--earth);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; flex-shrink: 0;
+  }
+  .user-name { font-size: 0.82rem; font-weight: 700; }
+  .user-role { font-size: 0.7rem; color: var(--gold); margin-top: 1px; }
+  .logout-btn {
+    margin-left: auto;
+    background: none;
+    border: none;
+    color: rgba(255,255,255,0.35);
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: color 0.2s;
+    padding: 4px;
+  }
+  .logout-btn:hover { color: var(--error); }
+
+  /* ── MAIN ── */
+  .main {
+    margin-left: var(--sidebar-w);
+    flex: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* TOP BAR */
+  .topbar {
+    background: #FFFAF4;
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    height: 60px;
+    display: flex; align-items: center; justify-content: space-between;
+    position: sticky; top: 0; z-index: 40;
+  }
+  .topbar-left h2 {
+    font-family: var(--display);
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .topbar-left p { font-size: 0.78rem; color: var(--muted); margin-top: 1px; }
+  .topbar-right { display: flex; align-items: center; gap: 1rem; }
+  .notif-btn {
+    position: relative;
+    background: var(--cream);
+    border: 1px solid var(--border);
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 1rem;
+    transition: background 0.15s;
+  }
+  .notif-btn:hover { background: var(--border); }
+  .notif-dot {
+    position: absolute;
+    top: 5px; right: 5px;
+    width: 7px; height: 7px;
+    background: var(--error);
+    border-radius: 50%;
+    border: 1.5px solid var(--warm-white);
+  }
+  .search-bar {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 14px;
+    font-size: 0.85rem;
+    color: var(--muted);
+    cursor: text;
+    width: 200px;
+  }
+
+  /* CONTENT */
+  .content { padding: 2rem; flex: 1; }
+
+  /* WELCOME BANNER */
+  .welcome-banner {
+    background: linear-gradient(135deg, var(--earth) 0%, #6B3510 50%, #3D1A04 100%);
+    color: #fff;
+    border-radius: 12px;
+    padding: 1.8rem 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .welcome-banner::after {
+    content: '🔥';
+    position: absolute;
+    font-size: 7rem;
+    opacity: 0.07;
+    right: 60px; top: -20px;
+  }
+  .welcome-banner h3 {
+    font-family: var(--display);
+    font-size: 1.4rem;
+    font-weight: 800;
+    margin-bottom: 0.3rem;
+  }
+  .welcome-banner p { font-size: 0.88rem; opacity: 0.72; }
+  .welcome-badge {
+    background: rgba(212,175,55,0.25);
+    border: 1px solid rgba(212,175,55,0.5);
+    color: var(--gold);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    padding: 6px 14px;
+    border-radius: 99px;
+    white-space: nowrap;
+    position: relative; z-index: 1;
+  }
+
+  /* STAT CARDS */
+  .stats-row { display: grid; grid-template-columns: repeat(4,1fr); gap: 1rem; margin-bottom: 2rem; }
+  .stat-card {
+    background: #FFFAF4;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .stat-card::after {
+    content: '';
+    position: absolute;
+    width: 60px; height: 60px;
+    border-radius: 50%;
+    top: -20px; right: -20px;
+    opacity: 0.07;
+  }
+  .stat-card:nth-child(1)::after { background: var(--earth); }
+  .stat-card:nth-child(2)::after { background: var(--gold); }
+  .stat-card:nth-child(3)::after { background: var(--sage); }
+  .stat-card:nth-child(4)::after { background: var(--error); }
+  .stat-label {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.6rem;
+  }
+  .stat-val {
+    font-family: var(--display);
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--ink);
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+  .stat-change { font-size: 0.78rem; display: flex; align-items: center; gap: 4px; }
+  .stat-change.up { color: var(--earth); }
+  .stat-change.down { color: var(--error); }
+  .stat-icon {
+    position: absolute;
+    top: 1.2rem; right: 1.2rem;
+    font-size: 1.4rem;
+    opacity: 0.5;
+  }
+
+  /* GRID LAYOUT */
+  .dash-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem; }
+  .dash-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem; }
+
+  /* CARDS */
+  .card {
+    background: #FFFAF4;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .card-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 1.4rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .card-title { font-weight: 700; font-size: 0.95rem; color: var(--ink); }
+  .card-sub { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+  .card-action {
+    font-size: 0.8rem;
+    color: var(--earth);
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .card-body { padding: 1.4rem; }
+
+  /* DONATION HISTORY */
+  .donation-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .donation-row:last-child { border-bottom: none; }
+  .donation-info { display: flex; align-items: center; gap: 0.75rem; }
+  .donation-icon {
+    width: 34px; height: 34px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+  .donation-icon.edu { background: rgba(74,21,37,0.1); }
+  .donation-icon.health { background: rgba(181,67,42,0.1); }
+  .donation-icon.women { background: rgba(212,175,55,0.1); }
+  .donation-icon.food { background: rgba(164,119,126,0.15); }
+  .donation-name { font-size: 0.88rem; font-weight: 600; }
+  .donation-date { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+  .donation-amount { font-family: var(--mono); font-size: 0.9rem; font-weight: 700; color: var(--earth); }
+  .donation-status {
+    font-size: 0.7rem; font-weight: 600;
+    padding: 3px 8px; border-radius: 99px;
+    margin-top: 2px; text-align: right;
+  }
+  .status-success { background: rgba(74,21,37,0.1); color: var(--earth); }
+  .status-pending { background: rgba(212,175,55,0.1); color: var(--gold); }
+
+  /* MINI PROGRESS BAR */
+  .prog-row { margin-bottom: 1rem; }
+  .prog-top { display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 5px; }
+  .prog-cause { font-weight: 600; }
+  .prog-pct { font-family: var(--mono); color: var(--earth); font-weight: 700; }
+  .prog-bar { height: 6px; background: var(--border); border-radius: 99px; overflow: hidden; }
+  .prog-fill { height: 100%; background: linear-gradient(90deg,var(--earth),var(--sage)); border-radius: 99px; transition: width 1s ease; }
+
+  /* VOLUNTEER SHIFTS */
+  .shift-row {
+    display: flex; align-items: center; gap: 0.75rem;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .shift-row:last-child { border-bottom: none; }
+  .shift-date-box {
+    width: 40px; height: 42px;
+    background: var(--earth);
+    border-radius: 6px;
+    text-align: center;
+    display: flex; flex-direction: column; justify-content: center;
+    flex-shrink: 0;
+  }
+  .shift-month { font-size: 0.58rem; text-transform: uppercase; color: rgba(255,255,255,0.6); letter-spacing: 0.06em; }
+  .shift-day { font-family: var(--display); font-size: 1.2rem; font-weight: 900; color: #fff; line-height: 1; }
+  .shift-name { font-size: 0.85rem; font-weight: 600; }
+  .shift-loc { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+  .shift-tag {
+    margin-left: auto;
+    font-size: 0.68rem; font-weight: 700;
+    padding: 3px 9px; border-radius: 99px;
+    background: rgba(74,21,37,0.1); color: var(--earth);
+    white-space: nowrap; flex-shrink: 0;
+  }
+
+  /* IMPACT RING CHART */
+  .ring-chart {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 0.5rem 0;
+  }
+  .ring-svg { flex-shrink: 0; }
+  .ring-legend { flex: 1; display: flex; flex-direction: column; gap: 0.5rem; }
+  .legend-item { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .legend-label { color: var(--muted); flex: 1; }
+  .legend-val { font-family: var(--mono); font-weight: 700; font-size: 0.78rem; }
+
+  /* ACTIVITY FEED */
+  .activity-item {
+    display: flex; gap: 0.75rem; align-items: flex-start;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .activity-item:last-child { border-bottom: none; }
+  .activity-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--sage);
+    margin-top: 6px; flex-shrink: 0;
+  }
+  .activity-dot.gold { background: var(--gold); }
+  .activity-dot.red  { background: var(--error); }
+  .activity-text { font-size: 0.83rem; color: var(--ink); line-height: 1.5; }
+  .activity-time { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+
+  /* QUICK ACTION BUTTONS */
+  .quick-actions { display: grid; grid-template-columns: repeat(4,1fr); gap: 0.75rem; margin-bottom: 2rem; }
+  .qa-btn {
+    background: #FFFAF4;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.1rem 0.75rem;
+    text-align: center;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.15s, box-shadow 0.15s;
+    text-decoration: none;
+    display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
+  }
+  .qa-btn:hover { background: var(--cream); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
+  .qa-icon { font-size: 1.5rem; }
+  .qa-label { font-size: 0.78rem; font-weight: 600; color: var(--ink); }
+
+  /* CERTIFICATES */
+  .cert-card {
+    border: 1px dashed var(--border);
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    display: flex; align-items: center; gap: 1rem;
+    margin-bottom: 0.75rem;
+    background: var(--cream);
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .cert-card:hover { background: #FDF0E0; }
+  .cert-icon { font-size: 1.6rem; }
+  .cert-title { font-size: 0.85rem; font-weight: 700; }
+  .cert-meta { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+  .cert-dl { margin-left: auto; font-size: 0.78rem; color: var(--earth); font-weight: 600; }
+
+  /* ANNOUNCEMENT */
+  .announcement {
+    background: rgba(212,175,55,0.08);
+    border: 1px solid rgba(212,175,55,0.25);
+    border-left: 4px solid var(--gold);
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    font-size: 0.85rem;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+    display: flex; gap: 0.75rem; align-items: flex-start;
+  }
+  .ann-icon { font-size: 1.1rem; flex-shrink: 0; }
+  .ann-title { font-weight: 700; margin-bottom: 2px; }
+  .ann-text { opacity: 0.75; line-height: 1.5; }
+  .ann-close { margin-left:auto;cursor:pointer;opacity:0.4;font-size:1.1rem;transition:opacity 0.2s;flex-shrink:0; }
+  .ann-close:hover { opacity:0.8; }
+
+  /* MOBILE TOGGLE */
+  .mobile-menu-btn {
+    display: none;
+    background: transparent; color: var(--ink);
+    border: none; font-size: 1.5rem; cursor: pointer;
+    padding: 0 10px 0 0;
+  }
+  @media(max-width:900px){
+    .sidebar{transform:translateX(-100%);transition:transform 0.3s; box-shadow: 2px 0 15px rgba(0,0,0,0.2); width: 260px; z-index: 1000;}
+    .sidebar.open{transform:translateX(0);}
+    .main{margin-left:0;}
+    .stats-row{grid-template-columns:1fr 1fr;}
+    .dash-grid{grid-template-columns:1fr;}
+    .dash-grid-3{grid-template-columns:1fr;}
+    .quick-actions{grid-template-columns:repeat(2,1fr);}
+    .mobile-menu-btn{display:block;}
+  }
+  /* SECTION TOGGLING */
+  .dashboard-section { display: none; animation: fadeIn 0.4s ease; }
+  .dashboard-section.active-section { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+  @media(max-width: 600px) {
+    .topbar { height: 60px; padding: 0 1rem; flex-direction: row; align-items: center; justify-content: space-between; }
+    .topbar-left { display: flex; align-items: center; }
+    .topbar-left p { display: none; } /* Hide date */
+    .user-email-display { display: none; } /* Hide email on small screens to fit log out btn */
+    .topbar-right { gap: 0.5rem; flex-wrap: nowrap; }
+    .welcome-banner { flex-direction: column; align-items: flex-start; gap: 1rem; padding: 1.2rem; }
+    .content { padding: 1rem; }
+    .stats-row { grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    .stat-card { padding: 1rem; }
+    .stat-val { font-size: 1.4rem; }
+    .quick-actions { grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    .card { padding: 1rem; }
+    .card-body { padding: 1rem; }
+    .donation-row { flex-direction: column; align-items: flex-start; gap: 0.5rem; text-align: left; }
+    .mobile-grid { grid-template-columns: 1fr !important; gap: 1rem !important; }
+  }
+
+
+/* ── GLOBAL MASTER FOOTER STYLES ── */
+
+#footer .nav-logo-img {
+  height: 85px !important;
+  width: auto;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+@media (max-width: 900px) {
+  #footer .nav-logo-img { height: 70px !important; }
+}
+@media (max-width: 500px) {
+  #footer .nav-logo-img { height: 60px !important; }
+}
+
+#footer { background: #1C0E03 !important; padding: 5rem 5% 2rem !important; color: var(--mist); border-top: none; }
+#footer .footer-grid { display: grid !important; grid-template-columns: 2fr 1fr 1fr 1fr !important; gap: 3rem !important; padding-bottom: 3.5rem !important; border-bottom: 1px solid rgba(255,255,255,0.06) !important; margin-bottom: 2rem !important; text-align: left; }
+#footer .footer-brand { display: flex; flex-direction: column; align-items: flex-start; }
+#footer .footer-brand p { font-size: 0.88rem !important; line-height: 1.65 !important; color: rgba(255,255,255,0.4) !important; max-width: 260px !important; margin: 0.4rem 0 1rem 0 !important; text-align: left; }
+#footer .footer-reg { margin-top: 1.2rem !important; font-family: var(--font-mono) !important; font-size: 0.68rem !important; color: rgba(255,255,255,0.2) !important; line-height: 1.5 !important; background: transparent !important; padding: 0 !important; }
+#footer .footer-brand .nav-logo { margin-bottom: 0 !important; }
+#footer h5 { font-family: var(--font-mono) !important; font-size: 0.68rem !important; letter-spacing: 0.14em !important; text-transform: uppercase !important; color: rgba(255,255,255,0.35) !important; margin-bottom: 1.2rem !important; text-align: left; }
+#footer ul { list-style: none !important; display: flex !important; flex-direction: column !important; align-items: flex-start !important; gap: 0.75rem !important; padding: 0 !important; margin: 0 !important; }
+#footer ul a { font-size: 0.9rem !important; color: rgba(255,255,255,0.5) !important; transition: color 0.2s !important; display: inline-block; text-decoration: none; }
+#footer ul a:hover { color: var(--gold) !important; transform: translateX(2px); }
+#footer .footer-bottom { display: flex !important; flex-direction: row !important; justify-content: space-between !important; align-items: center !important; gap: 1rem !important; flex-wrap: wrap !important; }
+#footer .footer-copy { font-size: 0.8rem !important; color: rgba(255,255,255,0.22) !important; }
+#footer .footer-socials { display: flex !important; gap: 0.5rem !important; }
+
+/* Remove previous mobile footer centering block to ensure grid media queries take effect correctly */
+
+@media (max-width: 900px) {
+  #footer .footer-grid { grid-template-columns: 1fr 1fr !important; gap: 2rem !important; }
+}
+@media (max-width: 500px) {
+  #footer .footer-grid { grid-template-columns: 1fr !important; text-align: center; }
+  #footer .footer-brand { align-items: center; }
+  #footer .footer-brand p { text-align: center; margin: 1rem auto !important; }
+  #footer .footer-brand .nav-logo { margin-bottom: 0 !important; }
+#footer h5 { text-align: center; }
+  #footer ul { align-items: center !important; }
+  #footer .footer-bottom { flex-direction: column !important; justify-content: center !important; }
+}
+#footer svg { width: 22px; height: 22px; display: block; }
+</style>
+</head>
+<body>
+
+<!-- Global Loader -->
+<div id="global-loader">
+  <div class="loader-circle"></div>
+  <div class="loader-text">Stackly</div>
+</div>
+<script>
+  if (sessionStorage.getItem('stackly_loaded')) {
+    document.getElementById('global-loader').style.display = 'none';
+  } else {
+    sessionStorage.setItem('stackly_loaded', 'true');
+  }
+</script>
+
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <a class="sidebar-brand" href="index.html">
+    <img src="stackly_all_green.webp" alt="Stackly Logo">
+  </a>
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">Main</div>
+    <a class="nav-item active" href="#" onclick="setPage('overview',this)">
+      <span class="nav-icon">🏠</span> Overview
+    </a>
+    <a class="nav-item" href="#" onclick="setPage('donations',this)">
+      <span class="nav-icon">💰</span> My Donations
+    </a>
+    <a class="nav-item" href="#" onclick="setPage('volunteer',this)">
+      <span class="nav-icon">🤝</span> Volunteer Shifts
+      <span class="nav-badge">3</span>
+    </a>
+    <a class="nav-item" href="#" onclick="setPage('causes',this)">
+      <span class="nav-icon">🌱</span> Causes
+    </a>
+    <div class="nav-section-label">Account</div>
+    <a class="nav-item" href="#" onclick="setPage('certificates',this)">
+      <span class="nav-icon">📜</span> Certificates
+    </a>
+    <a class="nav-item" href="#" onclick="setPage('settings',this)">
+      <span class="nav-icon">⚙️</span> Settings
+    </a>
+    <a class="nav-item" href="index.html">
+      <span class="nav-icon">←</span> Go Back
+    </a>
+  </nav>
+  <div class="sidebar-user">
+    <div class="user-avatar">👩</div>
+    <div>
+      <div class="user-name" id="sidebarUserName">Kavitha R.</div>
+      <div class="user-role">Donor · Active</div>
+    </div>
+    <button class="logout-btn" onclick="window.location.href='login.html'" title="Logout">⏻</button>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div class="main">
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="mobile-menu-btn" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+      <div>
+        <h2 id="pageTitle">Overview</h2>
+        <p id="pageDate">Tuesday, 16 June 2026</p>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="user-email-display" id="topbarEmail" style="font-size:0.85rem; color:var(--muted); font-weight:500; background:rgba(255,255,255,0.5); padding:6px 12px; border-radius:6px; border:1px solid var(--border);"></div>
+      <div class="notif-btn">🔔 <span class="notif-dot"></span></div>
+      <button style="background:var(--error); color:#fff; border:none; padding:6px 14px; border-radius:6px; font-weight:600; font-size:0.85rem; cursor:pointer; font-family:var(--body); transition:opacity 0.2s;" onclick="window.location.href='login.html'" onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">Log Out</button>
+    </div>
+  </header>
+
+  <!-- CONTENT -->
+  <div class="content">
+    <div id="section-overview" class="dashboard-section active-section">
+
+    <!-- ANNOUNCEMENT -->
+    <div class="announcement" id="ann">
+      <span class="ann-icon">📢</span>
+      <div>
+        <div class="ann-title">Annual Fundraiser Gala 2026 — Aug 3, Chennai</div>
+        <div class="ann-text">Tickets are now available. Join us at Hotel Taj Coromandel to celebrate our 2025–26 impact. <a href="404.html" style="color:var(--gold);font-weight:600">Book a table →</a></div>
+      </div>
+      <span class="ann-close" onclick="document.getElementById('ann').style.display='none'">✕</span>
+    </div>
+
+    <!-- WELCOME -->
+    <div class="welcome-banner">
+      <div>
+        <h3 id="welcomeUserName">Good morning, Kavitha 👋</h3>
+        <p>Your contributions have supported 14 families this month. Keep going — you're making it real.</p>
+      </div>
+      <div class="welcome-badge">⭐ Active Donor Since 2022</div>
+    </div>
+
+    <!-- STAT CARDS -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-icon">💛</div>
+        <div class="stat-label">Total Donated</div>
+        <div class="stat-val">₹42,500</div>
+        <div class="stat-change up">↑ ₹8,000 this year</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">👨‍👩‍👧</div>
+        <div class="stat-label">Families Helped</div>
+        <div class="stat-val">14</div>
+        <div class="stat-change up">↑ 3 this month</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">📅</div>
+        <div class="stat-label">Volunteer Hours</div>
+        <div class="stat-val">36 hrs</div>
+        <div class="stat-change up">↑ 6 hrs this month</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🏅</div>
+        <div class="stat-label">Impact Score</div>
+        <div class="stat-val">8.7</div>
+        <div class="stat-change up">↑ 0.4 vs last month</div>
+      </div>
+    </div>
+
+    <!-- QUICK ACTIONS -->
+    <div class="quick-actions">
+      <a class="qa-btn" href="index.html#donate">
+        <span class="qa-icon">💳</span><span class="qa-label">Donate Now</span>
+      </a>
+      <a class="qa-btn" href="404.html">
+        <span class="qa-icon">📅</span><span class="qa-label">Book a Shift</span>
+      </a>
+      <a class="qa-btn" href="404.html">
+        <span class="qa-icon">📜</span><span class="qa-label">Get 80G Cert</span>
+      </a>
+      <a class="qa-btn" href="404.html">
+        <span class="qa-icon">📢</span><span class="qa-label">Refer a Friend</span>
+      </a>
+    </div>
+
+    <!-- ROW 2 -->
+    <div class="dash-grid">
+      <!-- Donation History -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Donation History</div>
+            <div class="card-sub">Last 5 transactions</div>
+          </div>
+          <a class="card-action" href="404.html">View all</a>
+        </div>
+        <div class="card-body">
+          <div class="donation-row">
+            <div class="donation-info">
+              <div class="donation-icon edu">📚</div>
+              <div>
+                <div class="donation-name">Education Access</div>
+                <div class="donation-date">June 10, 2026</div>
+              </div>
+            </div>
+            <div style="text-align:right">
+              <div class="donation-amount">₹5,000</div>
+              <div class="donation-status status-success">Success</div>
+            </div>
+          </div>
+          <div class="donation-row">
+            <div class="donation-info">
+              <div class="donation-icon health">🩺</div>
+              <div>
+                <div class="donation-name">Rural Healthcare</div>
+                <div class="donation-date">May 22, 2026</div>
+              </div>
+            </div>
+            <div style="text-align:right">
+              <div class="donation-amount">₹2,000</div>
+              <div class="donation-status status-success">Success</div>
+            </div>
+          </div>
+          <div class="donation-row">
+            <div class="donation-info">
+              <div class="donation-icon women">👩</div>
+              <div>
+                <div class="donation-name">Women Empowerment</div>
+                <div class="donation-date">May 8, 2026</div>
+              </div>
+            </div>
+            <div style="text-align:right">
+              <div class="donation-amount">₹3,500</div>
+              <div class="donation-status status-success">Success</div>
+            </div>
+          </div>
+          <div class="donation-row">
+            <div class="donation-info">
+              <div class="donation-icon food">🧒</div>
+              <div>
+                <div class="donation-name">Child Nutrition</div>
+                <div class="donation-date">Apr 30, 2026</div>
+              </div>
+            </div>
+            <div style="text-align:right">
+              <div class="donation-amount">₹1,000</div>
+              <div class="donation-status status-pending">Processing</div>
+            </div>
+          </div>
+          <div class="donation-row">
+            <div class="donation-info">
+              <div class="donation-icon edu">🌾</div>
+              <div>
+                <div class="donation-name">Farmer Support</div>
+                <div class="donation-date">Apr 15, 2026</div>
+              </div>
+            </div>
+            <div style="text-align:right">
+              <div class="donation-amount">₹2,500</div>
+              <div class="donation-status status-success">Success</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Impact Allocation -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">My Impact Allocation</div>
+            <div class="card-sub">Where your money goes</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="ring-chart">
+            <svg class="ring-svg" width="110" height="110" viewBox="0 0 110 110">
+              <circle cx="55" cy="55" r="40" fill="none" stroke="#E0D4C0" stroke-width="14"/>
+              <!-- Education 38% -->
+              <circle cx="55" cy="55" r="40" fill="none" stroke="#4A1525" stroke-width="14"
+                stroke-dasharray="95.5 155.5" stroke-dashoffset="0" stroke-linecap="round" transform="rotate(-90 55 55)"/>
+              <!-- Healthcare 28% -->
+              <circle cx="55" cy="55" r="40" fill="none" stroke="#D4AF37" stroke-width="14"
+                stroke-dasharray="70.4 180.6" stroke-dashoffset="-95.5" stroke-linecap="round" transform="rotate(-90 55 55)"/>
+              <!-- Women 20% -->
+              <circle cx="55" cy="55" r="40" fill="none" stroke="#A4777E" stroke-width="14"
+                stroke-dasharray="50.3 200.7" stroke-dashoffset="-165.9" stroke-linecap="round" transform="rotate(-90 55 55)"/>
+              <!-- Farmers 14% -->
+              <circle cx="55" cy="55" r="40" fill="none" stroke="#E0D4C0" stroke-width="14"
+                stroke-dasharray="35.2 215.8" stroke-dashoffset="-216.2" stroke-linecap="round" transform="rotate(-90 55 55)"/>
+              <text x="55" y="51" text-anchor="middle" font-family="Playfair Display,serif" font-size="13" font-weight="900" fill="#2D1A06">100%</text>
+              <text x="55" y="63" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8" fill="#8A8A8A">allocated</text>
+            </svg>
+            <div class="ring-legend">
+              <div class="legend-item"><div class="legend-dot" style="background:var(--earth)"></div><span class="legend-label">Education</span><span class="legend-val">38%</span></div>
+              <div class="legend-item"><div class="legend-dot" style="background:var(--gold)"></div><span class="legend-label">Healthcare</span><span class="legend-val">28%</span></div>
+              <div class="legend-item"><div class="legend-dot" style="background:var(--sage)"></div><span class="legend-label">Women</span><span class="legend-val">20%</span></div>
+              <div class="legend-item"><div class="legend-dot" style="background:var(--border)"></div><span class="legend-label">Farming</span><span class="legend-val">14%</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ROW 3 -->
+    <div class="dash-grid">
+      <!-- Volunteer Shifts -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Upcoming Volunteer Shifts</div>
+            <div class="card-sub">3 shifts confirmed</div>
+          </div>
+          <a class="card-action" href="404.html">Book more</a>
+        </div>
+        <div class="card-body">
+          <div class="shift-row">
+            <div class="shift-date-box"><div class="shift-month">Jul</div><div class="shift-day">12</div></div>
+            <div>
+              <div class="shift-name">Health Camp — Kancheepuram</div>
+              <div class="shift-loc">📍 Govt. High School · 8 AM – 4 PM</div>
+            </div>
+            <span class="shift-tag">Healthcare</span>
+          </div>
+          <div class="shift-row">
+            <div class="shift-date-box"><div class="shift-month">Jul</div><div class="shift-day">20</div></div>
+            <div>
+              <div class="shift-name">Teaching — Anna Nagar Centre</div>
+              <div class="shift-loc">📍 Aasha Learning Centre · 10 AM – 1 PM</div>
+            </div>
+            <span class="shift-tag">Education</span>
+          </div>
+          <div class="shift-row">
+            <div class="shift-date-box"><div class="shift-month">Aug</div><div class="shift-day">3</div></div>
+            <div>
+              <div class="shift-name">Gala Volunteer — Event Support</div>
+              <div class="shift-loc">📍 Hotel Taj Coromandel · 4 PM – 10 PM</div>
+            </div>
+            <span class="shift-tag">Events</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Activity Feed -->
+      <div class="card">
+        <div class="card-header">
+          <div><div class="card-title">Recent Activity</div></div>
+        </div>
+        <div class="card-body">
+          <div class="activity-item">
+            <div class="activity-dot"></div>
+            <div>
+              <div class="activity-text">Your ₹5,000 donation to <strong>Education Access</strong> was confirmed.</div>
+              <div class="activity-time">June 10, 2026 · 3:42 PM</div>
+            </div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-dot gold"></div>
+            <div>
+              <div class="activity-text">You earned a <strong>Gold Donor</strong> badge for 3 consecutive months.</div>
+              <div class="activity-time">June 7, 2026 · 10:15 AM</div>
+            </div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-dot"></div>
+            <div>
+              <div class="activity-text">Volunteer shift confirmed for <strong>Health Camp, Kancheepuram</strong>.</div>
+              <div class="activity-time">June 5, 2026 · 8:00 AM</div>
+            </div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-dot red"></div>
+            <div>
+              <div class="activity-text">Tax receipt for FY 2025–26 is ready. <a href="404.html" style="color:var(--earth);font-weight:600">Download 80G →</a></div>
+              <div class="activity-time">April 1, 2026 · auto-generated</div>
+            </div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-dot"></div>
+            <div>
+              <div class="activity-text">Impact report for <strong>Q1 2026</strong> is available in your inbox.</div>
+              <div class="activity-time">March 31, 2026 · auto-generated</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CAUSE PROGRESS -->
+    <div class="card" style="margin-bottom:1.5rem">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Live Campaign Progress</div>
+          <div class="card-sub">Foundation-wide fundraising goals for FY 2026–27</div>
+        </div>
+        <a class="card-action" href="events.html">All Causes</a>
+      </div>
+      <div class="card-body">
+        <div class="mobile-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:0 2rem">
+          <div class="prog-row"><div class="prog-top"><span class="prog-cause">📚 Education Access</span><span class="prog-pct">79%</span></div><div class="prog-bar"><div class="prog-fill" style="width:79%"></div></div></div>
+          <div class="prog-row"><div class="prog-top"><span class="prog-cause">🩺 Rural Healthcare</span><span class="prog-pct">82%</span></div><div class="prog-bar"><div class="prog-fill" style="width:82%"></div></div></div>
+          <div class="prog-row"><div class="prog-top"><span class="prog-cause">👩 Women Empowerment</span><span class="prog-pct">65%</span></div><div class="prog-bar"><div class="prog-fill" style="width:65%"></div></div></div>
+          <div class="prog-row"><div class="prog-top"><span class="prog-cause">🧒 Child Nutrition</span><span class="prog-pct">87%</span></div><div class="prog-bar"><div class="prog-fill" style="width:87%"></div></div></div>
+          <div class="prog-row"><div class="prog-top"><span class="prog-cause">🌾 Farmer Support</span><span class="prog-pct">59%</span></div><div class="prog-bar"><div class="prog-fill" style="width:59%"></div></div></div>
+          <div class="prog-row"><div class="prog-top"><span class="prog-cause">♿ Disability Welfare</span><span class="prog-pct">53%</span></div><div class="prog-bar"><div class="prog-fill" style="width:53%"></div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CERTIFICATES -->
+    <div class="card">
+      <div class="card-header">
+        <div><div class="card-title">My Certificates & Documents</div></div>
+        <a class="card-action" href="404.html">View all</a>
+      </div>
+      <div class="card-body">
+        <div class="cert-card" onclick="alert('Downloading 80G Certificate for FY 2025–26…')">
+          <span class="cert-icon">📜</span>
+          <div>
+            <div class="cert-title">80G Tax Exemption Certificate</div>
+            <div class="cert-meta">FY 2025–26 · Total: ₹26,500 · Eligible</div>
+          </div>
+          <span class="cert-dl">⬇ Download</span>
+        </div>
+        <div class="cert-card" onclick="alert('Opening Volunteer Recognition certificate…')">
+          <span class="cert-icon">🏅</span>
+          <div>
+            <div class="cert-title">Volunteer Recognition Certificate</div>
+            <div class="cert-meta">36 hours logged · Issued June 1, 2026</div>
+          </div>
+          <span class="cert-dl">⬇ Download</span>
+        </div>
+        <div class="cert-card" onclick="alert('Opening Q1 Impact Report…')">
+          <span class="cert-icon">📊</span>
+          <div>
+            <div class="cert-title">Q1 2026 Impact Report</div>
+            <div class="cert-meta">Quarterly donor report · PDF</div>
+          </div>
+          <span class="cert-dl">⬇ Download</span>
+        </div>
+      </div>
+    </div>
+
+    </div><!-- /section-overview -->
+
+    <!-- DONATIONS SECTION -->
+    <div id="section-donations" class="dashboard-section">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Full Donation History</div>
+        </div>
+        <div class="card-body">
+          <p style="color:var(--muted); margin-bottom:1.5rem;">View and download receipts for all your past contributions.</p>
+          <div style="padding: 2rem; background:var(--cream); border-radius:8px; text-align:center;">
+            <p style="font-weight:600; color:var(--ink); margin-bottom:1rem;">No recent donations beyond your overview.</p>
+            <button style="background:var(--earth); color:#fff; padding:0.8rem 2rem; border:none; border-radius:6px; font-weight:600; cursor:pointer;" onclick="window.location.href='index.html#donate'">Donate Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VOLUNTEER SECTION -->
+    <div id="section-volunteer" class="dashboard-section">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Manage Volunteer Shifts</div>
+        </div>
+        <div class="card-body">
+          <p style="color:var(--muted); margin-bottom:1.5rem;">Review your upcoming shifts, log your completed hours, or browse new opportunities.</p>
+          <div style="display:flex; gap:1rem;">
+             <button style="background:var(--earth); color:#fff; padding:0.8rem 2rem; border:none; border-radius:6px; font-weight:600; cursor:pointer;" onclick="window.location.href='volunteer.html'">Browse Open Shifts</button>
+             <button style="background:transparent; border:1px solid var(--border); color:var(--ink); padding:0.8rem 2rem; border-radius:6px; font-weight:600; cursor:pointer;">Log Hours</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CAUSES SECTION -->
+    <div id="section-causes" class="dashboard-section">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Explore Causes</div>
+        </div>
+        <div class="card-body">
+          <p style="color:var(--muted); margin-bottom:1.5rem;">Discover new campaigns and read updates from the field.</p>
+          <div class="mobile-grid" style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+            <div style="padding:1.5rem; background:rgba(74,21,37,0.05); border-radius:8px; border-left:4px solid var(--earth);">
+              <h4 style="font-family:var(--display); color:var(--earth); font-size:1.2rem;">Rural Education</h4>
+              <p style="font-size:0.85rem; color:var(--muted); margin-top:0.5rem;">Supporting 40+ schools this quarter.</p>
+            </div>
+            <div style="padding:1.5rem; background:rgba(212,175,55,0.05); border-radius:8px; border-left:4px solid var(--gold);">
+              <h4 style="font-family:var(--display); color:var(--gold); font-size:1.2rem;">Farmer Assistance</h4>
+              <p style="font-size:0.85rem; color:var(--muted); margin-top:0.5rem;">Providing organic seeds to 120 families.</p>
+            </div>
+            <div style="padding:1.5rem; background:rgba(164,119,126,0.05); border-radius:8px; border-left:4px solid var(--sage);">
+              <h4 style="font-family:var(--display); color:var(--sage); font-size:1.2rem;">Women Empowerment</h4>
+              <p style="font-size:0.85rem; color:var(--muted); margin-top:0.5rem;">Vocational training for 300+ women.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CERTIFICATES SECTION -->
+    <div id="section-certificates" class="dashboard-section">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Document Center</div>
+        </div>
+        <div class="card-body">
+          <p style="color:var(--muted); margin-bottom:1.5rem;">Download your tax exemption certificates and volunteer recognition letters.</p>
+          <div class="cert-card" onclick="alert('Downloading 80G Certificate for FY 2024-25…')">
+            <span class="cert-icon">📜</span>
+            <div>
+              <div class="cert-title">80G Certificate (FY 2024-25)</div>
+              <div class="cert-meta">Total: ₹18,000 · Eligible</div>
+            </div>
+            <span class="cert-dl">⬇ Download</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SETTINGS SECTION -->
+    <div id="section-settings" class="dashboard-section">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Account Settings</div>
+        </div>
+        <div class="card-body">
+          <div style="max-width:500px;">
+            <div style="margin-bottom:1.5rem;">
+              <label style="display:block; font-size:0.85rem; font-weight:600; margin-bottom:0.5rem; color:var(--ink);">Full Name</label>
+              <input type="text" id="settingsUserName" value="Kavitha R." style="width:100%; padding:0.8rem; border:1px solid var(--border); border-radius:6px; font-family:var(--body); background: #FFFAF4;">
+            </div>
+            <div style="margin-bottom:1.5rem;">
+              <label style="display:block; font-size:0.85rem; font-weight:600; margin-bottom:0.5rem; color:var(--ink);">Email Address</label>
+              <input type="email" id="settingsUserEmail" value="kavitha@example.com" style="width:100%; padding:0.8rem; border:1px solid var(--border); border-radius:6px; font-family:var(--body); background: #FFFAF4;">
+            </div>
+            <button style="background:var(--earth); color:#fff; padding:0.8rem 2rem; border:none; border-radius:6px; font-weight:600; cursor:pointer;" onclick="alert('Settings saved!')">Save Changes</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  <div class="footer-legal" style="display: flex; justify-content: flex-end; gap: 1rem; font-size: 0.8rem; margin-top: 1rem; padding: 1rem; color: #8A8A8A; width: 100%;">
+        <a href="privacy.html" style="color:inherit; text-decoration:none; opacity:0.8; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.8'">Privacy Policy</a>
+        <a href="terms.html" style="color:inherit; text-decoration:none; opacity:0.8; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.8'">Terms of Service</a>
+      </div>
+  </div><!-- /content -->
+
+</div><!-- /main -->
+
+<script>
+  function setPage(name, el) {
+    document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+    if (el) el.classList.add('active');
+    
+    let titleText = '';
+    if (el) {
+      titleText = el.textContent.replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, '').replace(/[^\w\s]/gi, '').replace(/\d+/g,'').trim();
+    }
+    if (titleText) document.getElementById('pageTitle').textContent = titleText;
+    
+    document.getElementById('sidebar').classList.remove('open');
+
+    // Hide all sections
+    document.querySelectorAll('.dashboard-section').forEach(sec => sec.classList.remove('active-section'));
+    
+    // Show target section
+    const target = document.getElementById('section-' + name);
+    if(target) target.classList.add('active-section');
+  }
+
+  // Animate progress bars on load
+  window.addEventListener('load', () => {
+    document.querySelectorAll('.prog-fill').forEach(bar => {
+      const w = bar.style.width;
+      bar.style.width = '0%';
+      setTimeout(() => { bar.style.width = w; }, 300);
+    });
+  });
+
+  // Load User Data
+  window.addEventListener('DOMContentLoaded', () => {
+    const savedEmail = localStorage.getItem('userEmail');
+    const savedName = localStorage.getItem('userName');
+    
+    // Calculate dynamic greeting
+    const hour = new Date().getHours();
+    let greeting = 'Good evening';
+    if (hour < 12) greeting = 'Good morning';
+    else if (hour < 17) greeting = 'Good afternoon';
+    
+    if (savedName) {
+      const sidebarName = document.getElementById('sidebarUserName');
+      if (sidebarName) sidebarName.textContent = savedName;
+      
+      const welcomeName = document.getElementById('welcomeUserName');
+      if (welcomeName) welcomeName.innerHTML = `${greeting}, ${savedName} 👋`;
+      
+      const settingsName = document.getElementById('settingsUserName');
+      if (settingsName) settingsName.value = savedName;
+    } else {
+      const welcomeName = document.getElementById('welcomeUserName');
+      if (welcomeName) welcomeName.innerHTML = `${greeting} 👋`;
+    }
+    
+    if (savedEmail) {
+      const topbarEmail = document.getElementById('topbarEmail');
+      if (topbarEmail) topbarEmail.textContent = savedEmail;
+
+      const settingsEmail = document.getElementById('settingsUserEmail');
+      if (settingsEmail) settingsEmail.value = savedEmail;
+    }
+  });
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+<script>
+window.addEventListener('load', () => {
+  const loader = document.getElementById('global-loader');
+  if (loader) {
+    setTimeout(() => {
+      loader.classList.add('hidden');
+    }, 300);
+  }
+});
+</script>

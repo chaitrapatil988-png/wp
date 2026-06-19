@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Volunteer - Social Welfare Foundation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400&family=Inter:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css?v=1781783157" />
+</head>
+<body  class="has-animated-bg">
+
+<!-- Global Loader -->
+<div id="global-loader">
+  <div class="loader-circle"></div>
+  <div class="loader-text">Stackly</div>
+</div>
+<script>
+  if (sessionStorage.getItem('stackly_loaded')) {
+    document.getElementById('global-loader').style.display = 'none';
+  } else {
+    sessionStorage.setItem('stackly_loaded', 'true');
+  }
+</script>
+
+
+<nav>
+  <a href="index.html" class="nav-logo" style="display:flex; align-items:center;"><img src="stackly_all_green.webp" alt="Stackly Logo" class="nav-logo-img"></a>
+  <ul class="nav-links">
+    <li><a href="index.html">🏠 Home</a></li>
+    <li><a href="about.html">📖 About Us</a></li>
+    <li><a href="events.html">📅 Events</a></li>
+    <li><a href="farmer.html">🌾 Farmer</a></li>
+    <li><a href="volunteer.html">🤝 Volunteer</a></li>
+    <li><a href="contact.html">📞 Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="login.html" class="nav-login">Log In</a>
+    <a href="donate.html" class="nav-cta">Donate Now</a>
+  </div>
+  <div class="nav-hamburger" onclick="toggleMobileMenu()" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<div class="nav-mobile-menu" id="mobileMenu">
+  <a href="index.html" style="font-weight:600;">🏠 Home</a>
+  <a href="about.html">📖 About Us</a>
+  <a href="events.html">📅 Events</a>
+  <a href="farmer.html">🌾 Farmer</a>
+  <a href="volunteer.html">🤝 Volunteer</a>
+  <a href="contact.html">📞 Contact</a>
+  <div style="margin-top:1.5rem; display:flex; flex-direction:column; gap:0.8rem; border-top:1px solid #2A1C12; padding-top:1rem;">
+    <a href="login.html" style="color:var(--mist); font-weight:600; border:none; padding:0;">🔑 Log In</a>
+    <a href="register.html" style="color:var(--mist); font-weight:600; border:none; padding:0;">📝 Create Account</a>
+    <a href="donate.html" style="color:var(--gold);font-weight:600; border:none; padding:0;">💖 Donate Now →</a>
+  </div>
+</div>
+
+<!-- ─── VOLUNTEER HERO ─── -->
+<section id="volunteer-hero" style="position:relative; height:60vh; min-height:400px; display:flex; align-items:center; justify-content:center; text-align:center; overflow:hidden;">
+  <img src="assets/images/volunteer_hero.webp" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; filter:brightness(0.5);" alt="Volunteer Hero">
+  <div style="position:relative; z-index:1; max-width:800px; padding:0 2rem;">
+    <h1 class="slide-up anim-fade-up" style="font-family:var(--font-display); font-size:4rem; font-weight:900; color:var(--white); margin-bottom:1rem; text-shadow:0 4px 20px rgba(0,0,0,0.5);">Become a Volunteer</h1>
+    <p class="fade-in" style="font-size:1.2rem; color:var(--mist); line-height:1.6; text-shadow:0 2px 10px rgba(0,0,0,0.5);">Join our network of changemakers. Give your time and skills to build stronger, healthier communities in rural India.</p>
+  </div>
+</section>
+
+<!-- ─── OPEN ROLES ─── -->
+<section style="padding:7rem 8%; background:var(--mist);">
+  <div class="section-label slide-up" style="text-align:center; color:var(--saffron);">Opportunities</div>
+  <h2 class="section-title fade-in" style="text-align:center; color:var(--soil); margin-bottom:3rem;">Ways you can help</h2>
+  
+  <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap:2rem;">
+    
+    <div class="story-card zoom-in" style="background:var(--white); border-top:4px solid var(--saffron); display:flex; flex-direction:column;">
+      <div style="font-size:2.5rem; margin-bottom:1rem;">🏫</div>
+      <h3 style="font-family:var(--font-display); font-size:1.3rem; font-weight:700; color:var(--soil); margin-bottom:0.5rem;">Education Mentor</h3>
+      <p style="flex-grow:1; font-size:0.9rem; color:var(--subtext); line-height:1.6; margin-bottom:1.5rem;">Tutor primary and secondary school children in English, Maths, or Science. Available for both in-person and remote sessions.</p>
+      <span class="prog-tag" style="background:var(--bark); color:var(--saffron); border:none; border-radius:4px; margin-top:auto; display:inline-flex; width:fit-content; align-items:center; padding:0.4rem 0.8rem; font-weight:700;">2 Hrs/Week</span>
+    </div>
+
+    <div class="story-card zoom-in" style="background:var(--white); border-top:4px solid var(--leaf); transition-delay:0.1s; display:flex; flex-direction:column;">
+      <div style="font-size:2.5rem; margin-bottom:1rem;">🩺</div>
+      <h3 style="font-family:var(--font-display); font-size:1.3rem; font-weight:700; color:var(--soil); margin-bottom:0.5rem;">Health Camp Assistant</h3>
+      <p style="flex-grow:1; font-size:0.9rem; color:var(--subtext); line-height:1.6; margin-bottom:1.5rem;">Help organize patient flow, manage records, and assist doctors at our weekend mobile health camps. No medical background required.</p>
+      <span class="prog-tag" style="background:var(--bark); color:var(--leaf); border:none; border-radius:4px; margin-top:auto; display:inline-flex; width:fit-content; align-items:center; padding:0.4rem 0.8rem; font-weight:700;">Weekends</span>
+    </div>
+
+    <div class="story-card zoom-in" style="background:var(--white); border-top:4px solid var(--sky); transition-delay:0.2s; display:flex; flex-direction:column;">
+      <div style="font-size:2.5rem; margin-bottom:1rem;">🌾</div>
+      <h3 style="font-family:var(--font-display); font-size:1.3rem; font-weight:700; color:var(--soil); margin-bottom:0.5rem;">Agri-Tech Field Guide</h3>
+      <p style="flex-grow:1; font-size:0.9rem; color:var(--subtext); line-height:1.6; margin-bottom:1.5rem;">Travel to rural hubs to help farmers download and navigate market-linkage apps and understand their soil reports.</p>
+      <span class="prog-tag" style="background:var(--bark); color:var(--sky); border:none; border-radius:4px; margin-top:auto; display:inline-flex; width:fit-content; align-items:center; padding:0.4rem 0.8rem; font-weight:700;">Field Work</span>
+    </div>
+
+    <div class="story-card zoom-in" style="background:var(--white); border-top:4px solid var(--gold); transition-delay:0.3s; display:flex; flex-direction:column;">
+      <div style="font-size:2.5rem; margin-bottom:1rem;">💻</div>
+      <h3 style="font-family:var(--font-display); font-size:1.3rem; font-weight:700; color:var(--soil); margin-bottom:0.5rem;">Digital Skills Trainer</h3>
+      <p style="flex-grow:1; font-size:0.9rem; color:var(--subtext); line-height:1.6; margin-bottom:1.5rem;">Conduct workshops on basic computer literacy, internet safety, and software skills for rural youth and women.</p>
+      <span class="prog-tag" style="background:var(--bark); color:var(--gold); border:none; border-radius:4px; margin-top:auto; display:inline-flex; width:fit-content; align-items:center; padding:0.4rem 0.8rem; font-weight:700;">Flexible</span>
+    </div>
+    
+  </div>
+</section>
+
+<!-- ─── APPLICATION FORM ─── -->
+<section style="padding:7rem 8%; background:var(--cream);">
+  <div style="display:grid; grid-template-columns: 1fr 1fr; gap:5rem; align-items:center;" class="split-grid">
+    <div class="slide-right">
+      <div class="section-label">Apply Now</div>
+      <h2 class="section-title" style="color:var(--soil); margin-bottom:1.5rem;">Take the first step.</h2>
+      <p style="color:var(--subtext); font-size:1.05rem; line-height:1.8; margin-bottom:2rem;">Fill out the form to express your interest. Our volunteer coordinator will reach out within 48 hours to schedule a brief introductory call to match your skills with our current needs.</p>
+      
+      <div style="background:var(--white); border-left:4px solid var(--saffron); padding:1.5rem; border-radius:4px; margin-bottom:1rem;">
+        <h4 style="font-family:var(--font-display); font-size:1.1rem; color:var(--soil); margin-bottom:0.3rem;">Orientation & Training</h4>
+        <p style="font-size:0.85rem; color:var(--subtext); line-height:1.6;">All volunteers undergo a mandatory 2-hour virtual orientation on child protection and community guidelines before starting.</p>
+      </div>
+      <div style="background:var(--white); border-left:4px solid var(--leaf); padding:1.5rem; border-radius:4px;">
+        <h4 style="font-family:var(--font-display); font-size:1.1rem; color:var(--soil); margin-bottom:0.3rem;">Certificate of Volunteering</h4>
+        <p style="font-size:0.85rem; color:var(--subtext); line-height:1.6;">We provide official certificates and letters of recommendation upon successful completion of 50 volunteer hours.</p>
+      </div>
+    </div>
+
+        <div class="slide-left" style="background:var(--white);border:none;border-radius:8px;padding:3.5rem;box-shadow:0 20px 50px rgba(0,0,0,0.06);">
+      <h3 style="font-family:var(--font-display);font-size:2.2rem;font-weight:700;color:var(--soil);margin-bottom:0.5rem;letter-spacing:-0.5px;">Volunteer Application</h3>
+      <p style="color:var(--subtext); font-size:0.95rem; margin-bottom:2.5rem; line-height:1.5;">Fill out the form below to begin your journey with us.</p>
+      
+      <div style="display:flex; gap:1.5rem; margin-bottom:1.5rem; flex-wrap:wrap;">
+        <div class="form-group" style="flex:1; min-width:200px;">
+          <label style="display:block; font-size:0.75rem; color:var(--subtext); margin-bottom:0.5rem; text-transform:uppercase; letter-spacing:0.08em; font-weight:600;">Full Name</label>
+          <input type="text" data-val="name" placeholder="Your name" style="width:100%;padding:1rem;background:#F9F9F9;border:1px solid rgba(0,0,0,0.05);color:var(--soil);font-size:0.95rem;border-radius:4px;outline:none;font-family:var(--font-body);transition:all 0.3s;" onfocus="this.style.borderColor='var(--saffron)'; this.style.background='var(--white)'; this.style.boxShadow='0 0 0 4px rgba(226,114,66,0.1)';" onblur="this.style.borderColor='rgba(0,0,0,0.05)'; this.style.background='#F9F9F9'; this.style.boxShadow='none';" />
+        </div>
+        <div class="form-group" style="flex:1; min-width:200px;">
+          <label style="display:block; font-size:0.75rem; color:var(--subtext); margin-bottom:0.5rem; text-transform:uppercase; letter-spacing:0.08em; font-weight:600;">Email Address</label>
+          <input type="email" data-val="email" placeholder="you@email.com" style="width:100%;padding:1rem;background:#F9F9F9;border:1px solid rgba(0,0,0,0.05);color:var(--soil);font-size:0.95rem;border-radius:4px;outline:none;font-family:var(--font-body);transition:all 0.3s;" onfocus="this.style.borderColor='var(--saffron)'; this.style.background='var(--white)'; this.style.boxShadow='0 0 0 4px rgba(226,114,66,0.1)';" onblur="this.style.borderColor='rgba(0,0,0,0.05)'; this.style.background='#F9F9F9'; this.style.boxShadow='none';" />
+        </div>
+      </div>
+      <div class="form-group" style="margin-bottom:1.5rem;">
+        <label style="display:block; font-size:0.75rem; color:var(--subtext); margin-bottom:0.5rem; text-transform:uppercase; letter-spacing:0.08em; font-weight:600;">Area of Interest</label>
+        <select style="width:100%;padding:1rem;background:#F9F9F9;border:1px solid rgba(0,0,0,0.05);color:var(--soil);font-size:0.95rem;border-radius:4px;outline:none;font-family:var(--font-body);transition:all 0.3s;" onfocus="this.style.borderColor='var(--saffron)'; this.style.background='var(--white)'; this.style.boxShadow='0 0 0 4px rgba(226,114,66,0.1)';" onblur="this.style.borderColor='rgba(0,0,0,0.05)'; this.style.background='#F9F9F9'; this.style.boxShadow='none';">
+          <option style="background:var(--white); color:var(--soil);">Education Mentor</option>
+          <option style="background:var(--white); color:var(--soil);">Health Camp Assistant</option>
+          <option style="background:var(--white); color:var(--soil);">Agri-Tech Field Guide</option>
+          <option style="background:var(--white); color:var(--soil);">Digital Skills Trainer</option>
+          <option style="background:var(--white); color:var(--soil);">Other / General Support</option>
+        </select>
+      </div>
+      <div class="form-group" style="margin-bottom:2rem;">
+        <label style="display:block; font-size:0.75rem; color:var(--subtext); margin-bottom:0.5rem; text-transform:uppercase; letter-spacing:0.08em; font-weight:600;">Briefly tell us why you want to join</label>
+        <textarea id="volReason" rows="3" placeholder="Share your motivation..." style="width:100%;padding:1rem;background:#F9F9F9;border:1px solid rgba(0,0,0,0.05);color:var(--soil);font-size:0.95rem;border-radius:4px;outline:none;font-family:var(--font-body);resize:vertical;transition:all 0.3s;" onfocus="this.style.borderColor='var(--saffron)'; this.style.background='var(--white)'; this.style.boxShadow='0 0 0 4px rgba(226,114,66,0.1)';" onblur="this.style.borderColor='rgba(0,0,0,0.05)'; this.style.background='#F9F9F9'; this.style.boxShadow='none';"></textarea>
+      </div>
+      <button id="volBtn" type="button" onclick="handleVolunteerSubmit(this, event)" style="width:100%;padding:1rem;background:var(--saffron);color:var(--white);border:none;font-size:1.1rem;font-weight:700;cursor:pointer;border-radius:4px;letter-spacing:0.02em;font-family:var(--font-body);transition:all 0.3s;box-shadow:0 4px 15px rgba(226,114,66,0.3);" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 20px rgba(226,114,66,0.4)';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 15px rgba(226,114,66,0.3)';">Submit Application →</button>
+      
+      <!-- Success Message (Hidden by default) -->
+      <div id="volSuccess" style="display:none; text-align:center; padding:2rem 0;">
+        <div style="font-size:3.5rem; margin-bottom:1rem;">🎉</div>
+        <h3 style="font-family:var(--font-display); font-size:1.8rem; color:var(--soil); margin-bottom:0.5rem;">Application Received!</h3>
+        <p style="color:var(--subtext); font-size:1rem; line-height:1.6;">Thank you for stepping up. Our volunteer coordinator will review your profile and reach out within 48 hours to schedule your introductory call.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── VOLUNTEER TESTIMONIAL ─── -->
+<section style="padding:7rem 8%; background:var(--mist);">
+  <div style="max-width:900px; margin:0 auto; text-align:center;">
+    <div class="section-label slide-up" style="color:var(--leaf); margin-bottom:1.5rem;">Hear From Our Team</div>
+    <div class="zoom-in" style="background:var(--white); padding:4rem; border-radius:8px; box-shadow:0 15px 35px rgba(0,0,0,0.05); position:relative;">
+      <span style="position:absolute; top:2rem; left:3rem; font-size:4rem; color:var(--mist); line-height:1; font-family:serif;">"</span>
+      <p style="font-size:1.25rem; color:var(--soil); line-height:1.8; font-style:italic; margin-bottom:2rem; position:relative; z-index:1;">Volunteering as a Digital Skills Trainer was the most rewarding experience of my gap year. The eagerness of the rural youth to learn programming logic absolutely blew me away. The Foundation supported me with excellent curriculum materials so I could focus entirely on teaching.</p>
+      <div style="display:flex; align-items:center; justify-content:center; gap:1rem;">
+        <div style="width:60px; height:60px; border-radius:50%; overflow:hidden;"><img src="assets/images/student_portrait.webp" style="width:100%;height:100%;object-fit:cover;"></div>
+        <div style="text-align:left;">
+          <h4 style="font-family:var(--font-display); color:var(--soil); margin:0;">Priya Menon</h4>
+          <span style="font-size:0.85rem; color:var(--subtext);">Digital Trainer, 2025 Cohort</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── VOLUNTEER FAQ ─── -->
+<section style="padding:7rem 8%; background:var(--white);">
+  <div style="max-width:800px; margin:0 auto;">
+    <div class="section-label slide-up" style="text-align:center;">Volunteer FAQ</div>
+    <h2 class="section-title fade-in" style="text-align:center; margin-bottom:3rem;">Common Questions</h2>
+    
+    <div class="fade-in" style="background:var(--mist); border-left:4px solid var(--saffron); padding:2rem; margin-bottom:1.5rem; border-radius:4px;">
+      <h3 style="font-family:var(--font-display); font-size:1.1rem; font-weight:700; color:var(--soil); margin-bottom:0.5rem;">Do I need prior experience?</h3>
+      <p style="font-size:0.9rem; color:var(--subtext); line-height:1.6;">No prior NGO or social work experience is required for most roles. We provide all necessary training and materials during orientation.</p>
+    </div>
+
+    <div class="fade-in" style="background:var(--mist); border-left:4px solid var(--leaf); padding:2rem; margin-bottom:1.5rem; border-radius:4px; transition-delay:0.1s;">
+      <h3 style="font-family:var(--font-display); font-size:1.1rem; font-weight:700; color:var(--soil); margin-bottom:0.5rem;">Can I volunteer remotely?</h3>
+      <p style="font-size:0.9rem; color:var(--subtext); line-height:1.6;">Yes! The Education Mentor role has a fully remote option where you tutor students via video call. Other roles require on-ground presence.</p>
+    </div>
+  </div>
+</section>
+
+  <!-- ─── ONBOARDING PROCESS ─── -->
+  <section class="slide-up anim-fade-up" style="padding:7rem 8%; background:var(--white);">
+    <div style="max-width:900px; margin:0 auto; text-align:center;">
+      <div class="section-label">Journey</div>
+      <h2 style="font-family:var(--font-display); font-size:2.5rem; color:var(--soil); margin-bottom:4rem;">Your Path to Impact</h2>
+      
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:2rem; text-align:left;">
+        <div style="position:relative; padding-top:2rem;">
+          <div style="position:absolute; top:0; left:0; font-family:var(--font-display); font-size:4rem; color:rgba(226,114,66,0.1); font-weight:900; line-height:1;">01</div>
+          <h4 style="color:var(--soil); font-size:1.2rem; margin-bottom:0.5rem; position:relative; z-index:1;">Apply Online</h4>
+          <p style="color:var(--subtext); font-size:0.9rem; line-height:1.6;">Submit your profile indicating your skills and preferred time commitment.</p>
+        </div>
+        <div style="position:relative; padding-top:2rem;">
+          <div style="position:absolute; top:0; left:0; font-family:var(--font-display); font-size:4rem; color:rgba(122,154,106,0.1); font-weight:900; line-height:1;">02</div>
+          <h4 style="color:var(--soil); font-size:1.2rem; margin-bottom:0.5rem; position:relative; z-index:1;">Orientation</h4>
+          <p style="color:var(--subtext); font-size:0.9rem; line-height:1.6;">Attend a 2-hour virtual session to understand our mission and safeguarding policies.</p>
+        </div>
+        <div style="position:relative; padding-top:2rem;">
+          <div style="position:absolute; top:0; left:0; font-family:var(--font-display); font-size:4rem; color:rgba(132,176,194,0.1); font-weight:900; line-height:1;">03</div>
+          <h4 style="color:var(--soil); font-size:1.2rem; margin-bottom:0.5rem; position:relative; z-index:1;">Match & Train</h4>
+          <p style="color:var(--subtext); font-size:0.9rem; line-height:1.6;">Get paired with a local project coordinator who will provide role-specific training.</p>
+        </div>
+        <div style="position:relative; padding-top:2rem;">
+          <div style="position:absolute; top:0; left:0; font-family:var(--font-display); font-size:4rem; color:rgba(42,28,18,0.1); font-weight:900; line-height:1;">04</div>
+          <h4 style="color:var(--soil); font-size:1.2rem; margin-bottom:0.5rem; position:relative; z-index:1;">Deployment</h4>
+          <p style="color:var(--subtext); font-size:0.9rem; line-height:1.6;">Begin your active volunteering in the field or virtually, fully supported by our team.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── VOLUNTEER TESTIMONIALS ─── -->
+  <section class="slide-up anim-fade-up" style="padding:7rem 8%; background:var(--mist);">
+    <div style="max-width:1000px; margin:0 auto;">
+      <h2 style="font-family:var(--font-display); font-size:2.5rem; color:var(--soil); margin-bottom:3rem; text-align:center;">Voices from the Field</h2>
+      
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap:3rem;">
+        <div style="background:var(--white); padding:2.5rem; border-radius:8px; position:relative;"> display:flex; flex-direction:column;
+          <div style="font-family:var(--font-display); font-size:4rem; color:var(--saffron); opacity:0.3; position:absolute; top:1rem; left:1rem; line-height:1;">"</div>
+          <p style="flex-grow:1; color:var(--soil); font-size:1rem; line-height:1.7; margin-bottom:1.5rem; position:relative; z-index:1; font-style:italic;">"I thought I was going to rural Karnataka to teach children English. After six months, I realized they taught me far more about resilience, joy, and community than I ever taught them."</p>
+          <div style="display:flex; align-items:center; gap:1rem;">
+            <div style="width:50px; height:50px; border-radius:50%; background:var(--mist); overflow:hidden;">
+              <img src="assets/images/student_portrait.webp" style="width:100%; height:100%; object-fit:cover;" />
+            </div>
+            <div>
+              <h5 style="color:var(--soil); font-size:1rem; margin-bottom:0.2rem;">Priya Sharma</h5>
+              <p style="color:var(--subtext); font-size:0.8rem;">Education Mentor (2024-Present)</p>
+            </div>
+          </div>
+        </div>
+        
+        <div style="background:var(--white); padding:2.5rem; border-radius:8px; position:relative;"> display:flex; flex-direction:column;
+          <div style="font-family:var(--font-display); font-size:4rem; color:var(--leaf); opacity:0.3; position:absolute; top:1rem; left:1rem; line-height:1;">"</div>
+          <p style="flex-grow:1; color:var(--soil); font-size:1rem; line-height:1.7; margin-bottom:1.5rem; position:relative; z-index:1; font-style:italic;">"As a software engineer, I wanted to give back but couldn't travel. Stackly's virtual mentoring program allowed me to help digitize rural medical records from my desk in Bengaluru."</p>
+          <div style="display:flex; align-items:center; gap:1rem;">
+            <div style="width:50px; height:50px; border-radius:50%; background:var(--mist); overflow:hidden;">
+              <img src="assets/images/leader_3.webp" style="width:100%; height:100%; object-fit:cover;" />
+            </div>
+            <div>
+              <h5 style="color:var(--soil); font-size:1rem; margin-bottom:0.2rem;">Karan Reddy</h5>
+              <p style="color:var(--subtext); font-size:0.8rem;">Tech Support Volunteer</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<footer id="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo" style="display:flex; align-items:center;"><img src="stackly_all_green.webp" alt="Stackly Logo" class="nav-logo-img"></a>
+        <p>Working at the intersection of education, health, and livelihoods since 2008. Building futures with communities that history has left behind.</p>
+        <div style="display:flex; gap:1.2rem; margin-top:1.5rem;">
+  <a href="404.html" style="color:var(--mist); opacity:0.8; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.8'" title="Facebook">
+    <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
+  </a>
+  <a href="404.html" style="color:var(--mist); opacity:0.8; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.8'" title="Instagram">
+    <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.4 5.6 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.6 18.4 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25zM12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+  </a>
+  <a href="404.html" style="color:var(--mist); opacity:0.8; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.8'" title="Twitter">
+    <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+  </a>
+  <a href="404.html" style="color:var(--mist); opacity:0.8; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.8'" title="LinkedIn">
+    <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+  </a>
+  <a href="404.html" style="color:var(--mist); opacity:0.8; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.8'" title="YouTube">
+    <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M21.58 7.19c-.23-.86-.91-1.54-1.77-1.77C18.25 5 12 5 12 5s-6.25 0-7.81.42c-.86.23-1.54.91-1.77 1.77C2 8.75 2 12 2 12s0 3.25.42 4.81c.23.86.91 1.54 1.77 1.77C5.75 19 12 19 12 19s6.25 0 7.81-.42c.86-.23 1.54-.91 1.77-1.77C22 15.25 22 12 22 12s0-3.25-.42-4.81zM10 15V9l5.2 3-5.2 3z"/></svg>
+  </a>
+</div>
+      </div>
+      <div class="footer-col">
+        <h5>Quick Links</h5>
+        <ul>
+          <li><a href="about.html">📖 About Us</a></li>
+          <li><a href="events.html">📅 Events & Updates</a></li>
+          <li><a href="contact.html">📞 Contact Us</a></li>
+          <li><a href="volunteer.html">🤝 Volunteer</a></li>
+          <li><a href="donate.html">💖 Donate Now</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Past Events</h5>
+        <ul>
+          <li><a href="events.html#past-events">Rural Education Summit</a></li>
+          <li><a href="events.html#past-events">Women in Tech</a></li>
+          <li><a href="events.html#past-events">Mega Medical Camp</a></li>
+          <li><a href="events.html#past-events">Back-to-School Drive</a></li>
+          <li><a href="events.html#past-events">Clean Water Project</a></li>
+          <li><a href="events.html#past-events">Seed Distribution</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contact Info</h5>
+        <ul style="list-style:none; padding:0; display:flex; flex-direction:column; gap:0.8rem; font-size:0.9rem; color:var(--mist); line-height:1.5;">
+          <li style="display:flex; gap:0.5rem; align-items:flex-start;"><span style="color:var(--gold);">📍</span> <a href="https://maps.google.com/?q=MMR+Complex,+Chinna+Thirupathi,+Salem,+Tamil+Nadu+636008" target="_blank" style="color:var(--mist); text-decoration:none; opacity:0.8; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.8'">MMR Complex, Chinna Thirupathi,<br>near Chinna Muniyappan Kovil,<br>Salem, Tamil Nadu 636008</a></li>
+          <li style="display:flex; gap:0.5rem; align-items:center;"><span style="color:var(--gold);">📞</span> <a href="tel:+919876543210" style="color:var(--mist); text-decoration:none; opacity:0.8; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.8'">+91 98765 43210</a></li>
+          <li style="display:flex; gap:0.5rem; align-items:center;"><span style="color:var(--gold);">✉️</span> <a href="mailto:hello@stackly.com" style="color:var(--mist); text-decoration:none; opacity:0.8; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.8'">hello@stackly.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 Stackly. All rights reserved.</div>
+      <div class="footer-legal" style="display: flex; gap: 1rem; font-size: 0.8rem; justify-content: flex-end;">
+        <a href="privacy.html" style="color:var(--mist, #F5EBEB); text-decoration:none; opacity:0.8; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.8'">Privacy Policy</a>
+        <a href="terms.html" style="color:var(--mist, #F5EBEB); text-decoration:none; opacity:0.8; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.8'">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+<script src="script.js?v=2"></script>
+<script src="validation.js"></script>
+
+<script>
+/* ── INTERSECTION OBSERVER: triggers .in-view on scroll ── */
+(function() {
+  const targets = document.querySelectorAll(
+    '.anim-fade-up, .anim-fade-down, .anim-fade-left, .anim-fade-right, .anim-scale, .anim-rotate, .section-title'
+  );
+  if (!targets.length) return;
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in-view');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  targets.forEach(t => observer.observe(t));
+
+  /* ── RIPPLE EFFECT ── */
+  document.querySelectorAll('.ripple-btn').forEach(btn => {
+    btn.addEventListener('click', function(e) {
+      const rect = this.getBoundingClientRect();
+      const r = document.createElement('span');
+      const size = Math.max(rect.width, rect.height);
+      r.className = 'ripple-circle';
+      r.style.cssText = 'width:'+size+'px;height:'+size+'px;left:'+(e.clientX-rect.left-size/2)+'px;top:'+(e.clientY-rect.top-size/2)+'px;';
+      this.appendChild(r);
+      setTimeout(() => r.remove(), 650);
+    });
+  });
+
+  /* ── COUNTER ANIMATION ── */
+  document.querySelectorAll('[data-count]').forEach(el => {
+    const io = new IntersectionObserver(entries => {
+      if (entries[0].isIntersecting) {
+        const target = +el.getAttribute('data-count');
+        const suffix = el.getAttribute('data-suffix') || '';
+        let start = 0;
+        const step = target / 60;
+        const timer = setInterval(() => {
+          start = Math.min(start + step, target);
+          el.textContent = Math.floor(start).toLocaleString('en-IN') + suffix;
+          if (start >= target) clearInterval(timer);
+        }, 18);
+        io.unobserve(el);
+      }
+    });
+    io.observe(el);
+  });
+
+  /* ── NAVBAR SCROLL EFFECT ── */
+  const nav = document.querySelector('nav');
+  if (nav) {
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 60) {
+        nav.style.backdropFilter = 'blur(18px)';
+        nav.style.boxShadow = '0 4px 30px rgba(0,0,0,0.3)';
+      } else {
+        nav.style.backdropFilter = 'blur(12px)';
+        nav.style.boxShadow = 'none';
+      }
+    }, { passive: true });
+  }
+})();
+</script>
+
+<script src="validation.js?v=1781780900"></script>
+<script>
+window.addEventListener('pageshow', function(event) {
+  if (event.persisted) {
+    window.location.reload();
+  }
+});
+
+function handleVolunteerSubmit(btn, event) {
+  event.preventDefault();
+  
+  // Basic validation check using the existing validateField logic if possible
+  const container = btn.closest('.slide-left');
+  const inputs = container.querySelectorAll('[data-val]');
+  let isValid = true;
+
+  if (typeof validateField === 'function') {
+    inputs.forEach(input => {
+      if (!validateField(input)) {
+        isValid = false;
+      }
+    });
+  }
+
+  // Also check if the reason textarea is empty
+  const reason = document.getElementById('volReason');
+  if (reason && !reason.value.trim()) {
+    if (typeof showError === 'function') {
+      showError(reason, 'Please tell us why you want to join.');
+    } else {
+      reason.style.borderColor = 'red';
+    }
+    isValid = false;
+  } else if (reason && typeof clearError === 'function') {
+    clearError(reason);
+  }
+
+  if (!isValid) {
+    alert("Please enter valid data in all fields before proceeding.");
+    return;
+  }
+
+  // Change button to loading state
+  const originalText = btn.innerHTML;
+  btn.innerHTML = '<span style="display:inline-block; animation:spin 1s linear infinite;">⏳</span> Submitting...';
+  btn.style.pointerEvents = 'none';
+  btn.style.opacity = '0.8';
+
+  // Simulate network request then redirect to 404
+  setTimeout(() => {
+    window.location.href = '404.html';
+  }, 1200);
+}
+
+// Add a simple spin keyframe if not present
+if (!document.getElementById('spin-keyframes')) {
+  const style = document.createElement('style');
+  style.id = 'spin-keyframes';
+  style.textContent = '@keyframes spin { 100% { transform: rotate(360deg); } }';
+  document.head.appendChild(style);
+}
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
